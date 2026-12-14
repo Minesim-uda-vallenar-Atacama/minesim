@@ -84,7 +84,7 @@
 </div>
 
 <div id="splash">
-  <h2>MINESIM · Realidad aumentada <small style="font-size:12px;color:#888">v3c</small></h2>
+  <h2>MINESIM · Realidad aumentada <small style="font-size:12px;color:#888">v3d</small></h2>
   <p>Apunta la cámara a la maqueta: el frente de perforación, el techo con los pernos, el ventilador, la manga, la pared con diaclasas y el vagón. Practica el ciclo en el orden del juego.</p>
   <p style="font-size:13px;color:#9fb0c0">Necesita internet y permiso para usar la cámara.</p>
   <button id="bStart" class="main">Iniciar cámara</button>
@@ -92,8 +92,7 @@
 </div>
 
 <script type="module">
-import * as THREE from 'three';
-import { MindARThree } from 'mindar-image-three';
+let THREE = null, MindARThree = null;
 
 /* ============ DATOS (medidos sobre las fotos de la maqueta) ============ */
 // Fotos objetivo (mismo orden que en target.mind). z = zona de la maqueta; w,h = tamaño de la foto en px.
@@ -581,7 +580,7 @@ function loadCart() {
 }
 
 /* ============ TOQUES ============ */
-const ray = new THREE.Raycaster(), vec = new THREE.Vector2();
+let ray, vec;
 function onTap(ev) {
   const r = $('ar').getBoundingClientRect();
   vec.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
@@ -639,6 +638,17 @@ async function start() {
   $('bStart').disabled = true;
   try {
     audio(); dbg('1 inicio');
+    const withTimeout = (p, ms, name) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('tardó demasiado: ' + name + ' (revisa tu internet)')), ms))]);
+    const tick = setInterval(() => dbg('… descargando librerías'), 8000);
+    $('msg').textContent = 'Descargando librerías de realidad aumentada…';
+    try {
+      THREE = await withTimeout(import('three'), 60000, 'three');
+      dbg('1b three listo');
+    } catch (e1) { dbg('three principal falló, probando alterno'); THREE = await withTimeout(import('https://unpkg.com/three@0.160.0/build/three.module.js'), 60000, 'three (alterno)'); }
+    try {
+      MindARThree = (await withTimeout(import('mindar-image-three'), 90000, 'mind-ar')).MindARThree;
+    } catch (e2) { dbg('mind-ar principal falló, probando alterno'); MindARThree = (await withTimeout(import('https://unpkg.com/mind-ar@1.2.5/dist/mindar-image-three.prod.js'), 90000, 'mind-ar (alterno)')).MindARThree; }
+    clearInterval(tick); dbg('1c librerías listas'); ray = new THREE.Raycaster(); vec = new THREE.Vector2();
     $('msg').textContent = 'Cargando el reconocimiento de la maqueta…';
     const r = await fetch('target.mind', { cache:'no-cache' });
     if (!r.ok) throw new Error('falta el archivo target.mind en la carpeta');
@@ -729,6 +739,7 @@ async function start() {
   }
 }
 $('bStart').onclick = start;
+dbg('0 página lista: toca Iniciar cámara');
 </script>
 </body>
 </html>
