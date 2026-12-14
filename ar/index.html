@@ -1,6 +1,646 @@
-<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MINESIM · Realidad aumentada</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#050505;color:#f2f2f2;font-family:system-ui,sans-serif;text-align:center;padding:16px}
-a{color:#e6a826}</style></head>
-<body><main><h1>Realidad aumentada</h1><p>Esta experiencia está en desarrollo.</p><p><a href="../index.html">Volver al menú</a></p></main></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>MINESIM AR · Frente de perforación</title>
+<style>
+  html, body { margin:0; height:100%; background:#10151c; color:#fff; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; overflow:hidden; -webkit-user-select:none; user-select:none; touch-action:manipulation; }
+  #ar { position:fixed; inset:0; width:100%; height:100%; overflow:hidden; }
+  #ar video, #ar canvas { position:absolute; left:0; top:0; }
+  .panel { position:fixed; left:8px; right:8px; z-index:20; background:rgba(12,18,26,.82); border:1px solid rgba(255,255,255,.18); border-radius:12px; padding:10px 12px; backdrop-filter:blur(4px); }
+  #top { top:8px; }
+  #top h1 { font-size:13px; margin:0 0 4px; letter-spacing:.06em; color:#ffb347; text-transform:uppercase; }
+  #top p { margin:0; font-size:15px; line-height:1.3; }
+  #stat { margin-top:6px; font-size:12px; color:#b8c4d0; display:flex; gap:14px; flex-wrap:wrap; }
+  #bottom { bottom:10px; display:flex; gap:8px; align-items:center; justify-content:center; flex-wrap:wrap; background:transparent; border:0; backdrop-filter:none; padding:0; }
+  button { font:inherit; font-size:15px; font-weight:600; border:0; border-radius:10px; padding:11px 16px; color:#fff; background:#2d3b4d; }
+  button.main { background:#d9480f; font-size:18px; padding:14px 26px; }
+  button.ok { background:#2b8a3e; }
+  button.small { font-size:13px; padding:8px 12px; background:rgba(45,59,77,.92); }
+  button.on { background:#1c7ed6; }
+  #scan { position:fixed; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; z-index:15; pointer-events:none; font-size:17px; text-shadow:0 1px 4px #000; padding:0 24px; }
+  #scan span { display:inline-block; background:rgba(12,18,26,.78); padding:10px 16px; border-radius:12px; border:1px dashed #ffb347; }
+  #toast { position:fixed; left:12px; right:12px; top:36%; z-index:25; text-align:center; pointer-events:none; opacity:0; transition:opacity .25s; }
+  #toast span { display:inline-block; padding:10px 16px; border-radius:12px; font-size:16px; font-weight:600; background:#c92a2a; }
+  #toast.good span { background:#2b8a3e; }
+  #tip { position:fixed; left:12px; right:12px; bottom:70px; z-index:22; display:none; background:rgba(12,18,26,.92); border:1px solid #1c7ed6; border-radius:12px; padding:10px 12px; font-size:14px; line-height:1.35; }
+  #tip b { color:#74c0fc; }
+  #flash { position:fixed; inset:0; background:#fff; opacity:0; z-index:30; pointer-events:none; }
+  #count { position:fixed; inset:0; z-index:31; display:none; align-items:center; justify-content:center; font-size:140px; font-weight:800; color:#ffa94d; text-shadow:0 0 24px #000; pointer-events:none; }
+  #splash { position:fixed; inset:0; z-index:50; background:#10151c; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; gap:14px; }
+  #splash h2 { margin:0; font-size:26px; color:#ffb347; }
+  #splash p { margin:0; max-width:520px; color:#c5d0db; line-height:1.4; font-size:15px; }
+  #bar { width:min(340px,80%); height:8px; background:#2d3b4d; border-radius:6px; overflow:hidden; display:none; }
+  #bar i { display:block; height:100%; width:0%; background:#ffb347; }
+  #msg { font-size:14px; color:#ffd8a8; min-height:20px; }
+  #adj { position:fixed; left:8px; right:8px; bottom:64px; top:auto; z-index:40; display:none; max-height:58%; overflow:auto; }
+  #adj label { display:block; font-size:12px; margin-top:8px; color:#c5d0db; }
+  #adj input[type=range] { width:100%; }
+  #adj textarea { width:100%; height:64px; font-size:11px; background:#0b0f14; color:#9be; border:1px solid #345; border-radius:6px; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+  "mindar-image-three": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"
+} }
+</script>
+</head>
+<body>
+
+<div id="ar"></div>
+
+<div id="top" class="panel" style="display:none">
+  <h1 id="stepTitle">Paso</h1>
+  <p id="stepText"></p>
+  <div id="stat"><span id="stA"></span><span id="stE"></span><span id="stT"></span></div>
+</div>
+
+<div id="scan" style="display:none"><span>Apunta la cámara al <b>frente de perforación</b> (la pared del fondo con los pozos) y mantén el celular firme.</span></div>
+<div id="toast"><span id="toastTxt"></span></div>
+<div id="tip"></div>
+<div id="flash"></div>
+<div id="count"></div>
+
+<div id="adj" class="panel">
+  <b style="font-size:14px">Ajuste (solo para calibrar)</b>
+  <label>Altura del piso: <span id="v_floorY"></span><input id="floorY" type="range" min="-0.7" max="-0.1" step="0.01"></label>
+  <label>Radio del arco de pernos: <span id="v_arcR"></span><input id="arcR" type="range" min="0.3" max="0.7" step="0.01"></label>
+  <label>Altura del centro del arco: <span id="v_arcYc"></span><input id="arcYc" type="range" min="-0.4" max="0.1" step="0.01"></label>
+  <label>Separación entre filas de pernos: <span id="v_rowStep"></span><input id="rowStep" type="range" min="0.15" max="0.6" step="0.01"></label>
+  <label>Equipos (ventilador, tolva, carrito) en X: <span id="v_eqX"></span><input id="eqX" type="range" min="-0.5" max="0.5" step="0.01"></label>
+  <label>Equipos en profundidad (hacia la entrada): <span id="v_eqZ"></span><input id="eqZ" type="range" min="-0.3" max="1.2" step="0.01"></label>
+  <label>Equipos en altura: <span id="v_eqY"></span><input id="eqY" type="range" min="-0.4" max="0.4" step="0.01"></label>
+  <div style="display:flex; gap:8px; margin-top:10px">
+    <button class="small" id="adjReset">Valores originales</button>
+    <button class="small" id="adjDl">Guardar objetivo (.mind)</button>
+  </div>
+  <label>Valores actuales (cópialos y envíamelos):</label>
+  <textarea id="adjOut" readonly></textarea>
+</div>
+
+<div id="bottom" class="panel" style="display:none">
+  <button id="bMain" class="main" style="display:none"></button>
+  <button id="bMode" class="small">Modo libre</button>
+  <button id="bReset" class="small">Reiniciar</button>
+  <button id="bAdj" class="small">Ajuste</button>
+</div>
+
+<div id="splash">
+  <h2>MINESIM · Realidad aumentada</h2>
+  <p>Apunta la cámara al frente de perforación de la maqueta y practica el ciclo: cargar los pozos, tronar, ventilar, fortificar y transportar.</p>
+  <p style="font-size:13px;color:#9fb0c0">Necesita internet y permiso para usar la cámara.</p>
+  <button id="bStart" class="main">Iniciar cámara</button>
+  <div id="bar"><i></i></div>
+  <div id="msg"></div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { MindARThree } from 'mindar-image-three';
+
+/* =============== CONFIGURACION =============== */
+// El objetivo (target.jpg) es la foto recortada del frente: 940 x 591 px.
+// Unidad de la escena: 1 = ancho del objetivo (ancho del frente).
+const TW = 940, TH = 591;
+const P = (px, py) => [ (px - TW/2) / TW, -(py - TH/2) / TW ];
+
+// Pozos del frente, medidos sobre la foto objetivo (x, y en px). 'a' = pozo de alivio (no se carga).
+const POZOS_PX = [
+  [262,80],[492,18],[715,89],[494,220],[78,258],[870,266],[900,443],[12,482],
+  [580,397],[492,431],[551,478],[494,530],[575,553],[742,474],[406,399],[229,488],[409,562],[440,485]
+];
+const ALIVIO_PX = [497,478];
+
+const DEF = { floorY:-0.37, arcR:0.47, arcYc:-0.17, rowStep:0.30, eqX:0, eqY:0, eqZ:0 };
+let cfg = Object.assign({}, DEF);
+try { const s = localStorage.getItem('minesim_ar_cfg'); if (s) cfg = Object.assign(cfg, JSON.parse(s)); } catch(e) {}
+const saveCfg = () => { try { localStorage.setItem('minesim_ar_cfg', JSON.stringify(cfg)); } catch(e) {} };
+
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* =============== SONIDO (sintetizado, sin archivos) =============== */
+let actx = null;
+function audio() { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {} } return actx; }
+function beep(f=660, d=0.12, vol=0.15, type='sine') {
+  const a = audio(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.value = f; g.gain.value = vol;
+  g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + d);
+  o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + d);
+}
+function boom() {
+  const a = audio(); if (!a) return;
+  const n = a.sampleRate * 2.2, buf = a.createBuffer(1, n, a.sampleRate), ch = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) ch[i] = (Math.random()*2-1) * Math.pow(1 - i/n, 2.2);
+  const src = a.createBufferSource(); src.buffer = buf;
+  const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520;
+  const g = a.createGain(); g.gain.value = 1.0;
+  src.connect(lp); lp.connect(g); g.connect(a.destination); src.start();
+  const o = a.createOscillator(), og = a.createGain();
+  o.frequency.setValueAtTime(90, a.currentTime); o.frequency.exponentialRampToValueAtTime(28, a.currentTime + 1.2);
+  og.gain.setValueAtTime(0.8, a.currentTime); og.gain.exponentialRampToValueAtTime(0.001, a.currentTime + 1.4);
+  o.connect(og); og.connect(a.destination); o.start(); o.stop(a.currentTime + 1.5);
+}
+const sPlace = () => beep(520, .1, .12, 'triangle');
+const sOk = () => { beep(660,.1,.12); setTimeout(()=>beep(880,.14,.12),90); };
+const sErr = () => beep(150, .25, .2, 'sawtooth');
+const sClang = () => { beep(900,.08,.1,'square'); setTimeout(()=>beep(600,.12,.08,'square'),60); };
+
+/* =============== UI =============== */
+let toastT = null;
+function toast(msg, good=false) {
+  const t = $('toast'); $('toastTxt').textContent = msg;
+  t.className = good ? 'good' : ''; t.style.opacity = 1;
+  clearTimeout(toastT); toastT = setTimeout(() => t.style.opacity = 0, 2200);
+}
+function setStep(title, text) { $('stepTitle').textContent = title; $('stepText').textContent = text; }
+function setMain(label, cls='main', fn=null) {
+  const b = $('bMain');
+  if (!label) { b.style.display = 'none'; b.onclick = null; return; }
+  b.textContent = label; b.className = cls; b.style.display = ''; b.onclick = fn;
+}
+
+/* =============== OBJETIVO (.mind): carga o compila =============== */
+async function idbGet(key) {
+  return new Promise(res => {
+    try {
+      const rq = indexedDB.open('minesim_ar', 1);
+      rq.onupgradeneeded = () => rq.result.createObjectStore('kv');
+      rq.onerror = () => res(null);
+      rq.onsuccess = () => {
+        try {
+          const g = rq.result.transaction('kv').objectStore('kv').get(key);
+          g.onsuccess = () => res(g.result || null); g.onerror = () => res(null);
+        } catch(e) { res(null); }
+      };
+    } catch(e) { res(null); }
+  });
+}
+async function idbSet(key, val) {
+  return new Promise(res => {
+    try {
+      const rq = indexedDB.open('minesim_ar', 1);
+      rq.onupgradeneeded = () => rq.result.createObjectStore('kv');
+      rq.onerror = () => res(false);
+      rq.onsuccess = () => {
+        try {
+          const t = rq.result.transaction('kv', 'readwrite'); t.objectStore('kv').put(val, key);
+          t.oncomplete = () => res(true); t.onerror = () => res(false);
+        } catch(e) { res(false); }
+      };
+    } catch(e) { res(false); }
+  });
+}
+function loadScript(src) {
+  return new Promise((ok, bad) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => bad(new Error('No se pudo cargar ' + src)); document.head.appendChild(s); });
+}
+let mindBuffer = null;
+async function getTargetBuffer() {
+  // 1) archivo target.mind junto a la pagina (si existe)
+  try {
+    const r = await fetch('target.mind', { cache: 'no-cache' });
+    if (r.ok) { mindBuffer = await r.arrayBuffer(); return mindBuffer; }
+  } catch(e) {}
+  // 2) guardado en el celular (IndexedDB)
+  const c = await idbGet('target_v1');
+  if (c) { mindBuffer = c; return c; }
+  // 3) compilar la foto en el celular (solo la primera vez)
+  $('msg').textContent = 'Preparando el reconocimiento del frente (solo la primera vez)…';
+  $('bar').style.display = 'block';
+  if (!(window.MINDAR && window.MINDAR.IMAGE && window.MINDAR.IMAGE.Compiler)) {
+    await loadScript('https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js');
+  }
+  const img = new Image(); img.src = 'target.jpg';
+  await new Promise((ok, bad) => { img.onload = ok; img.onerror = () => bad(new Error('No se encontró target.jpg')); });
+  const comp = new window.MINDAR.IMAGE.Compiler();
+  await comp.compileImageTargets([img], p => { $('bar').firstElementChild.style.width = Math.round(p) + '%'; });
+  const data = await comp.exportData();
+  mindBuffer = data.buffer ? data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength) : data;
+  await idbSet('target_v1', mindBuffer);
+  return mindBuffer;
+}
+
+/* =============== ESCENA =============== */
+let renderer, scene, camera, anchor, mindar;
+let root;                                  // grupo anclado al frente
+const holes = [];                          // {pos, ring, hit, loaded, cart, rank, group}
+const plates = [];                         // placas de pernos
+const debris = [];                         // escombro tras la tronadura
+const puffs = [];                          // humo y chispas
+let hotspots = [];                         // objetos tocables del modo libre
+let cart = null, equip = null;
+let targetVisible = false;
+
+function sprTex(inner, outer) {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'), gr = g.createRadialGradient(32,32,2,32,32,32);
+  gr.addColorStop(0, inner); gr.addColorStop(1, outer);
+  g.fillStyle = gr; g.fillRect(0,0,64,64);
+  return new THREE.CanvasTexture(c);
+}
+let texSmoke, texSpark;
+
+function ringMat(color) { return new THREE.MeshBasicMaterial({ color, transparent:true, opacity:.9, side:THREE.DoubleSide, depthTest:false }); }
+
+function buildScene() {
+  root = new THREE.Group();
+  anchor.group.add(root);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x556677, 1.1));
+  const dl = new THREE.DirectionalLight(0xffffff, 1.3); dl.position.set(0.5, 1, 1.5); scene.add(dl);
+  texSmoke = sprTex('rgba(90,90,90,0.9)', 'rgba(60,60,60,0)');
+  texSpark = sprTex('rgba(255,220,120,1)', 'rgba(255,120,0,0)');
+  buildHoles(); buildPlates(); buildEquip();
+}
+
+/* ----- pozos ----- */
+function buildHoles() {
+  const group = new THREE.Group(); root.add(group);
+  const order = POZOS_PX.map((p, i) => ({ i, d: Math.hypot(p[0]-ALIVIO_PX[0], p[1]-ALIVIO_PX[1]) })).sort((a,b) => a.d - b.d);
+  const rank = {}; order.forEach((o, k) => rank[o.i] = k);
+  POZOS_PX.forEach((p, i) => {
+    const [x, y] = P(p[0], p[1]);
+    const g = new THREE.Group(); g.position.set(x, y, 0.004); group.add(g);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.014, 0.024, 28), ringMat(0xffd43b)); ring.renderOrder = 10; g.add(ring);
+    const hit = new THREE.Mesh(new THREE.CircleGeometry(0.034, 12), new THREE.MeshBasicMaterial({ visible:false })); g.add(hit);
+    hit.userData = { kind:'hole', idx:i };
+    holes.push({ g, ring, hit, loaded:false, rank:rank[i], x, y });
+  });
+  holes.group = group;
+}
+function nextHole() { let best = null; holes.forEach(h => { if (!h.loaded && (!best || h.rank < best.rank)) best = h; }); return best; }
+
+function makeCartridge() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.0105, 0.0105, 0.075, 14), new THREE.MeshStandardMaterial({ color:0xe8590c, roughness:.7 }));
+  body.rotation.x = Math.PI/2; g.add(body);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.0108, 0.0108, 0.012, 14), new THREE.MeshStandardMaterial({ color:0x1971c2 }));
+  cap.rotation.x = Math.PI/2; cap.position.z = 0.043; g.add(cap);
+  const fuse = new THREE.Mesh(new THREE.CylinderGeometry(0.0018, 0.0018, 0.08, 6), new THREE.MeshStandardMaterial({ color:0xf1f3f5 }));
+  fuse.rotation.x = Math.PI/2; fuse.position.z = 0.085; g.add(fuse);
+  return g;
+}
+
+function loadHole(h) {
+  h.loaded = true; sPlace();
+  const c = makeCartridge(); c.position.set(h.x, h.y, 0.17); root.add(c);
+  h.cart = c;
+  const t0 = performance.now();
+  anim.push(t => {
+    const k = Math.min(1, (t - t0) / 650), e = 1 - Math.pow(1 - k, 3);
+    c.position.z = 0.17 + (0.0 - 0.17) * e;
+    if (k >= 1) { h.ring.material.color.set(0x37b24d); return true; }
+  });
+}
+
+/* ----- placas y pernos ----- */
+function buildPlates() {
+  const group = new THREE.Group(); root.add(group); plates.group = group;
+  plates.length = 0;
+  const angs = [-62, -21, 21, 62], rows = 3;
+  for (let r = 0; r < rows; r++) {
+    for (let a = 0; a < angs.length; a++) {
+      const th = THREE.MathUtils.degToRad(angs[a] + (r % 2 ? 8 : -8));
+      const g = new THREE.Group();
+      g.userData = { th, row:r, done:false };
+      const plate = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.006, 0.052), new THREE.MeshStandardMaterial({ color:0x868e96, metalness:.6, roughness:.45 }));
+      g.add(plate);
+      const hit = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), new THREE.MeshBasicMaterial({ visible:false }));
+      hit.userData = { kind:'plate', ref:g }; g.add(hit);
+      const halo = new THREE.Mesh(new THREE.RingGeometry(0.03, 0.042, 20), ringMat(0xffd43b));
+      halo.rotation.x = -Math.PI/2; halo.position.y = -0.004; halo.renderOrder = 10; g.add(halo);
+      const bolt = new THREE.Group();
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 0.1, 10), new THREE.MeshStandardMaterial({ color:0xadb5bd, metalness:.8, roughness:.3 }));
+      const head = new THREE.Mesh(new THREE.TorusGeometry(0.009, 0.0035, 8, 14), new THREE.MeshStandardMaterial({ color:0xced4da, metalness:.8, roughness:.3 }));
+      head.rotation.x = Math.PI/2; head.position.y = -0.05;
+      bolt.add(shaft); bolt.add(head); bolt.position.y = -0.16; bolt.visible = false;
+      g.add(bolt);
+      g.userData.bolt = bolt; g.userData.halo = halo; g.userData.plate = plate;
+      group.add(g); plates.push(g);
+    }
+  }
+  placePlates();
+}
+function placePlates() {
+  plates.forEach(g => {
+    const th = g.userData.th, row = g.userData.row;
+    g.position.set(cfg.arcR * Math.sin(th), cfg.arcYc + cfg.arcR * Math.cos(th), 0.12 + row * cfg.rowStep);
+    g.rotation.set(0, 0, -th);
+  });
+}
+function insertBolt(g) {
+  g.userData.done = true; sClang();
+  const b = g.userData.bolt; b.visible = true;
+  const t0 = performance.now(), y0 = -0.16, y1 = 0.04;
+  anim.push(t => {
+    const k = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - k, 3);
+    b.position.y = y0 + (y1 - y0) * e;
+    if (k >= 1) { g.userData.halo.material.color.set(0x37b24d); g.userData.plate.material.color.set(0x5c940d); return true; }
+  });
+}
+
+/* ----- equipos: ventilador, manga, tolva, carrito ----- */
+function buildEquip() {
+  equip = new THREE.Group(); root.add(equip);
+  // ventilador (marcador tocable)
+  const fan = new THREE.Group(); fan.position.set(0.29, 0.14, 1.05);
+  const fm = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.05, 20), new THREE.MeshBasicMaterial({ color:0x1c7ed6, transparent:true, opacity:.25 }));
+  fm.rotation.x = Math.PI/2; fan.add(fm);
+  fan.userData = { kind:'hot', fan:true, name:'Ventilador y manga de ventilación', info:'El ventilador impulsa aire fresco por la manga hasta cerca del frente. Evacua los gases y el polvo que quedan después de la tronadura.' };
+  fm.userData = fan.userData; equip.add(fan); equip.fan = fan;
+  // manga (marcador alargado)
+  const mg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.85, 14), new THREE.MeshBasicMaterial({ color:0xf08c00, transparent:true, opacity:.18 }));
+  mg.rotation.x = Math.PI/2; mg.position.set(0.29, 0.14, 0.62);
+  mg.userData = fan.userData; equip.add(mg);
+  // tolva real (marcador)
+  const tv = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.2, 0.26), new THREE.MeshBasicMaterial({ color:0x74c0fc, transparent:true, opacity:.2 }));
+  tv.position.set(-0.08, cfg.floorY + 0.1, 0.5);
+  tv.userData = { kind:'hot', name:'Tolva (carguío y transporte)', info:'La tolva sobre ruedas representa el carro que retira la roca tronada. En la simulación se carga con el material y se saca de la galería.' };
+  equip.add(tv); equip.tolva = tv;
+  hotspots = [fan.children[0], mg, tv];
+  // carrito virtual
+  cart = new THREE.Group();
+  const hop = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.1, 0.15, 4, 1), new THREE.MeshStandardMaterial({ color:0x495057, metalness:.5, roughness:.5 }));
+  hop.rotation.y = Math.PI/4; hop.position.y = 0.11; cart.add(hop);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.025, 0.2), new THREE.MeshStandardMaterial({ color:0x343a40 })); base.position.y = 0.03; cart.add(base);
+  [[-.09,-.09],[.09,-.09],[-.09,.09],[.09,.09]].forEach(([x, z]) => {
+    const w = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.02, 14), new THREE.MeshStandardMaterial({ color:0x212529 }));
+    w.rotation.z = Math.PI/2; w.position.set(x * 1.2, 0.025, z); cart.add(w);
+  });
+  const load = new THREE.Group(); load.visible = false;
+  for (let i = 0; i < 9; i++) {
+    const r = new THREE.Mesh(new THREE.IcosahedronGeometry(0.022 + Math.random()*0.02, 0), new THREE.MeshStandardMaterial({ color:0x7a6f66, roughness:1, flatShading:true }));
+    r.position.set((Math.random()-.5)*0.13, 0.19 + Math.random()*0.03, (Math.random()-.5)*0.13); load.add(r);
+  }
+  cart.add(load); cart.userData.load = load; cart.visible = false;
+  root.add(cart);
+  placeEquip();
+}
+function placeEquip() {
+  if (!equip) return;
+  equip.position.set(cfg.eqX, cfg.eqY, cfg.eqZ);
+  equip.tolva.position.y = cfg.floorY + 0.1;
+}
+
+/* =============== EXPLOSION =============== */
+const anim = [];              // funciones (t) => true cuando terminan
+function addPuff(tex, pos, vel, size, life, grow, color, additive=false) {
+  const m = new THREE.SpriteMaterial({ map:tex, transparent:true, depthWrite:false, color, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending, opacity:.9 });
+  const s = new THREE.Sprite(m); s.position.copy(pos); s.scale.setScalar(size); root.add(s);
+  puffs.push({ s, vel, life, age:0, size, grow, base:.9 });
+}
+function explode() {
+  boom();
+  const fl = $('flash'); fl.style.transition = 'none'; fl.style.opacity = 1;
+  requestAnimationFrame(() => { fl.style.transition = 'opacity .9s'; fl.style.opacity = 0; });
+  const ar = $('ar'); let k = 0;
+  const sh = setInterval(() => { k++; ar.style.transform = `translate(${(Math.random()-.5)*16}px,${(Math.random()-.5)*16}px)`; if (k > 14) { clearInterval(sh); ar.style.transform = ''; } }, 40);
+  const V = THREE.Vector3;
+  // destello y chispas
+  for (let i = 0; i < 26; i++) addPuff(texSpark, new V(0, -0.02, 0.05), new V((Math.random()-.5)*1.3, (Math.random()-.2)*1.2, 0.4 + Math.random()*1.4), 0.05 + Math.random()*0.05, 0.7 + Math.random()*0.5, 0.6, 0xffffff, true);
+  // humo
+  for (let i = 0; i < 60; i++) {
+    const h = holes[Math.floor(Math.random()*holes.length)];
+    addPuff(texSmoke, new V(h.x + (Math.random()-.5)*0.1, h.y + (Math.random()-.5)*0.1, 0.05), new V((Math.random()-.5)*0.25, 0.05 + Math.random()*0.15, 0.15 + Math.random()*0.5), 0.12, 5 + Math.random()*3, 3.2, 0xffffff);
+  }
+  // escombro
+  const mat = new THREE.MeshStandardMaterial({ color:0x7a6f66, roughness:1, flatShading:true });
+  for (let i = 0; i < 46; i++) {
+    const h = holes[Math.floor(Math.random()*holes.length)];
+    const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.014 + Math.random()*0.03, 0), mat);
+    m.position.set(h.x, h.y, 0.03); m.userData = { kind:'debris' };
+    m.rotation.set(Math.random()*3, Math.random()*3, Math.random()*3); root.add(m);
+    debris.push({ m, v:new V((Math.random()-.5)*0.5, 0.2 + Math.random()*0.5, 0.45 + Math.random()*0.9), r:new V(Math.random()*8, Math.random()*8, Math.random()*8), rest:false });
+  }
+  holes.forEach(h => { if (h.cart) h.cart.visible = false; h.ring.material.color.set(0x343a40); h.ring.material.opacity = .5; });
+}
+function stepPhysics(dt) {
+  debris.forEach(d => {
+    if (d.rest) return;
+    d.v.y -= 1.6 * dt;
+    d.m.position.addScaledVector(d.v, dt);
+    d.m.rotation.x += d.r.x * dt; d.m.rotation.y += d.r.y * dt;
+    const fy = cfg.floorY + 0.02;
+    if (d.m.position.y < fy) {
+      d.m.position.y = fy; d.v.y *= -0.28; d.v.x *= .6; d.v.z *= .6; d.r.multiplyScalar(.5);
+      if (Math.abs(d.v.y) < 0.05 && d.v.length() < 0.12) d.rest = true;
+    }
+    if (d.m.position.z > 0.75) { d.m.position.z = 0.75; d.v.z *= -0.2; }
+  });
+  for (let i = puffs.length - 1; i >= 0; i--) {
+    const p = puffs[i]; p.age += dt;
+    p.s.position.addScaledVector(p.vel, dt); p.vel.multiplyScalar(1 - 0.5 * dt);
+    const k = p.age / p.life;
+    p.s.scale.setScalar(p.size * (1 + p.grow * k));
+    p.s.material.opacity = Math.max(0, p.base * (1 - k));
+    if (fanOn && p.vel.z < 0.9) p.vel.z += 0.6 * dt, p.life = Math.min(p.life, p.age + 1.2);
+    if (k >= 1) { root.remove(p.s); p.s.material.dispose(); puffs.splice(i, 1); }
+  }
+}
+
+/* =============== FLUJO DE LA MISION =============== */
+let mode = 'mision', phase = 'cargar', errors = 0, tStart = 0, fanOn = false, busy = false;
+const FASES = ['cargar','tronar','ventilar','fortificar','transportar','fin'];
+function resetAll() {
+  holes.forEach(h => { h.loaded = false; if (h.cart) { root.remove(h.cart); h.cart = null; } h.ring.material.color.set(0xffd43b); h.ring.material.opacity = .9; });
+  plates.forEach(g => { g.userData.done = false; g.userData.bolt.visible = false; g.userData.bolt.position.y = -0.16; g.userData.halo.material.color.set(0xffd43b); g.userData.plate.material.color.set(0x868e96); });
+  debris.forEach(d => root.remove(d.m)); debris.length = 0;
+  puffs.forEach(p => root.remove(p.s)); puffs.length = 0;
+  cart.visible = false; cart.userData.load.visible = false; anim.length = 0;
+  errors = 0; fanOn = false; busy = false; tStart = 0;
+  phase = 'cargar'; refreshUI();
+}
+function refreshUI() {
+  const lib = mode === 'libre';
+  $('bMode').textContent = lib ? 'Volver a la misión' : 'Modo libre';
+  $('bMode').className = 'small' + (lib ? ' on' : '');
+  hideTip(); setMain(null);
+  const nH = holes.filter(h => h.loaded).length, nP = plates.filter(p => p.userData.done).length;
+  $('stA').textContent = ''; $('stE').textContent = lib ? '' : 'Errores: ' + errors; $('stT').textContent = '';
+  if (lib) {
+    setStep('Modo libre', 'Toca el ventilador, la manga o la tolva para ver qué son. También puedes tocar un pozo o una placa.');
+    holes.forEach(h => h.ring.material.color.set(0xffd43b));
+    plates.forEach(p => p.userData.halo.material.color.set(0xffd43b));
+    return;
+  }
+  if (phase === 'cargar') {
+    setStep('1 · Cargar los pozos', 'Toca cada pozo, del centro hacia afuera. El pozo grande del centro es de alivio y no se carga.');
+    $('stA').textContent = `Pozos cargados: ${nH} de ${holes.length}`;
+    const nx = nextHole(); holes.forEach(h => { if (!h.loaded) h.ring.material.color.set(h === nx ? 0x4dabf7 : 0xffd43b); });
+    if (nH === holes.length) { phase = 'tronar'; refreshUI(); }
+  } else if (phase === 'tronar') {
+    setStep('2 · Tronar', 'Todos los pozos están cargados. Verifica que nadie esté cerca y presiona TRONAR.');
+    setMain('TRONAR', 'main', startBlast);
+  } else if (phase === 'ventilar') {
+    setStep('3 · Ventilar', 'Después de la tronadura quedan gases y polvo. Enciende el ventilador de la maqueta con su interruptor y, cuando esté funcionando, presiona el botón.');
+    $('stA').textContent = 'Gases en la galería';
+    setMain('Ya encendí el ventilador', 'ok', () => {
+      if (fanOn) return; fanOn = true; setMain(null); sOk();
+      toast('Ventilando… el aire evacúa los gases', true);
+      setTimeout(() => { phase = 'fortificar'; refreshUI(); }, 3500);
+    });
+  } else if (phase === 'fortificar') {
+    setStep('4 · Fortificar', 'Toca cada placa para colocar su perno y sujetar la malla contra la roca.');
+    $('stA').textContent = `Pernos colocados: ${nP} de ${plates.length}`;
+    plates.forEach(p => { if (!p.userData.done) p.userData.halo.material.color.set(0x4dabf7); });
+    if (nP === plates.length) { phase = 'transportar'; toast('Fortificación completa', true); sOk(); refreshUI(); }
+  } else if (phase === 'transportar') {
+    setStep('5 · Carguío y transporte', 'Retira el escombro: el carro entra a la galería. Toca el escombro para cargarlo y luego el carro sale.');
+    if (!cart.visible && !busy) startCart();
+  } else {
+    const s = Math.round((performance.now() - tStart) / 1000);
+    setStep('Ciclo completo', 'Completaste carguío de pozos, tronadura, ventilación, fortificación y transporte.');
+    $('stE').textContent = 'Errores: ' + errors; $('stT').textContent = 'Tiempo: ' + Math.floor(s/60) + ' min ' + (s%60) + ' s';
+    setMain('Repetir', 'ok', resetAll);
+  }
+}
+async function startBlast() {
+  if (busy) return; busy = true; setMain(null);
+  hideTip();
+  const c = $('count'); c.style.display = 'flex';
+  for (const n of ['3','2','1']) { c.textContent = n; beep(440, .15, .2, 'square'); await sleep(900); }
+  c.style.display = 'none';
+  explode(); busy = false; phase = 'ventilar'; await sleep(1400); refreshUI();
+}
+function startCart() {
+  busy = true;
+  cart.visible = true; cart.userData.load.visible = false;
+  const x = 0.17 + cfg.eqX, y = cfg.floorY + cfg.eqY, zStart = 1.7 + cfg.eqZ, zStop = 0.46 + cfg.eqZ * 0.2;
+  cart.position.set(x, y, zStart);
+  const t0 = performance.now();
+  anim.push(t => {
+    const k = Math.min(1, (t - t0) / 3000), e = 1 - Math.pow(1 - k, 2);
+    cart.position.z = zStart + (zStop - zStart) * e;
+    if (k >= 1) { busy = false; toast('Toca el escombro para cargar el carro', true); return true; }
+  });
+}
+function loadCart() {
+  if (busy) return; busy = true;
+  const t0 = performance.now(), from = debris.map(d => d.m.position.clone());
+  const tgt = new THREE.Vector3(cart.position.x, cart.position.y + 0.2, cart.position.z);
+  anim.push(t => {
+    const k = Math.min(1, (t - t0) / 1500);
+    debris.forEach((d, i) => d.m.position.lerpVectors(from[i], tgt, k));
+    if (k >= 1) {
+      debris.forEach(d => d.m.visible = false); cart.userData.load.visible = true; sOk();
+      const z0 = cart.position.z, t1 = performance.now();
+      anim.push(t2 => {
+        const kk = Math.min(1, (t2 - t1) / 3000); cart.position.z = z0 + (1.8 - z0) * kk * kk;
+        if (kk >= 1) { cart.visible = false; busy = false; phase = 'fin'; refreshUI(); return true; }
+      });
+      return true;
+    }
+  });
+}
+
+/* =============== INTERACCION =============== */
+const ray = new THREE.Raycaster(), vec = new THREE.Vector2();
+function hideTip() { $('tip').style.display = 'none'; }
+function showTip(name, info) { const t = $('tip'); t.innerHTML = '<b>' + name + '</b><br>' + info; t.style.display = 'block'; }
+function onTap(ev) {
+  if (!targetVisible) return;
+  if (ev.target.closest && ev.target.closest('.panel, button')) return;
+  const r = $('ar').getBoundingClientRect();
+  vec.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(vec, camera);
+  const targets = [];
+  holes.forEach(h => targets.push(h.hit));
+  plates.forEach(p => targets.push(p.children[1]));
+  hotspots.forEach(h => targets.push(h));
+  debris.forEach(d => { if (d.m.visible) targets.push(d.m); });
+  const hits = ray.intersectObjects(targets, false);
+  let hit = hits[0];
+  const hh = hits.filter(x => x.object.userData && x.object.userData.kind === 'hole');
+  if (hit && hh.length > 1) {
+    // varios pozos cercanos: elegir el mas cercano al punto tocado
+    const wp = new THREE.Vector3(); let bd = 1e9;
+    hh.forEach(x => { x.object.getWorldPosition(wp); const d = wp.distanceTo(x.point); if (d < bd) { bd = d; hit = x; } });
+  }
+  if (!hit) { hideTip(); return; }
+  const u = hit.object.userData || {};
+  if (mode === 'libre') {
+    if (u.kind === 'hot') showTip(u.name, u.info);
+    else if (u.kind === 'hole') showTip('Pozo de la malla de perforación', 'Cada pozo se perfora según la malla y luego se carga con explosivo. Se cargan del centro hacia afuera para que la roca salga ordenada.');
+    else if (u.kind === 'plate') showTip('Placa de perno de fortificación', 'La placa del perno presiona la malla contra el techo y las paredes para sostener la roca suelta.');
+    else if (u.kind === 'debris') showTip('Escombro', 'Roca fragmentada por la tronadura, lista para ser cargada y transportada.');
+    return;
+  }
+  if (busy) return;
+  if (phase === 'cargar' && u.kind === 'hole') {
+    const h = holes[u.idx]; if (h.loaded) return;
+    const nx = nextHole();
+    if (h.rank !== nx.rank) { errors++; sErr(); toast('Orden incorrecto: se carga del centro hacia afuera'); refreshUI(); return; }
+    if (!tStart) tStart = performance.now();
+    loadHole(h); setTimeout(refreshUI, 700);
+  } else if (phase === 'ventilar') {
+    if (u.kind === 'plate') { errors++; sErr(); toast('Primero ventila: aún hay gases'); refreshUI(); }
+  } else if (phase === 'fortificar' && u.kind === 'plate') {
+    if (u.ref.userData.done) return;
+    insertBolt(u.ref); setTimeout(refreshUI, 750);
+  } else if (phase === 'transportar' && u.kind === 'debris' && cart.visible) {
+    loadCart();
+  } else if (phase === 'cargar' && u.kind === 'plate') {
+    errors++; sErr(); toast('Aún no: primero se cargan los pozos'); refreshUI();
+  }
+}
+
+/* =============== AJUSTE =============== */
+const SL = ['floorY','arcR','arcYc','rowStep','eqX','eqY','eqZ'];
+function syncAdj() {
+  SL.forEach(k => { $(k).value = cfg[k]; $('v_' + k).textContent = (+cfg[k]).toFixed(2); });
+  $('adjOut').value = JSON.stringify(cfg);
+}
+function initAdj() {
+  SL.forEach(k => $(k).addEventListener('input', () => { cfg[k] = parseFloat($(k).value); saveCfg(); placePlates(); placeEquip(); syncAdj(); }));
+  $('adjReset').onclick = () => { cfg = Object.assign({}, DEF); saveCfg(); placePlates(); placeEquip(); syncAdj(); };
+  $('adjDl').onclick = () => {
+    if (!mindBuffer) { toast('Aún no hay objetivo compilado'); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([mindBuffer])); a.download = 'target.mind'; a.click();
+  };
+  $('bAdj').onclick = () => { const a = $('adj'); a.style.display = a.style.display === 'block' ? 'none' : 'block'; syncAdj(); };
+}
+
+/* =============== ARRANQUE =============== */
+async function start() {
+  $('bStart').disabled = true;
+  try {
+    audio();
+    const buf = await getTargetBuffer();
+    $('msg').textContent = 'Abriendo la cámara…';
+    const url = URL.createObjectURL(new Blob([buf]));
+    mindar = new MindARThree({ container: $('ar'), imageTargetSrc: url, uiLoading:'no', uiScanning:'no', uiError:'no', maxTrack:1, filterMinCF:0.0005, filterBeta:0.05, warmupTolerance:4, missTolerance:12 });
+    ({ renderer, scene, camera } = mindar);
+    anchor = mindar.addAnchor(0);
+    anchor.onTargetFound = () => { targetVisible = true; $('scan').style.display = 'none'; };
+    anchor.onTargetLost = () => { targetVisible = false; $('scan').style.display = ''; };
+    buildScene(); initAdj();
+    await mindar.start();
+    $('splash').style.display = 'none';
+    $('top').style.display = ''; $('bottom').style.display = ''; $('scan').style.display = '';
+    refreshUI();
+    let last = performance.now();
+    renderer.setAnimationLoop(() => {
+      const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
+      for (let i = anim.length - 1; i >= 0; i--) if (anim[i](now)) anim.splice(i, 1);
+      stepPhysics(dt);
+      const nx = (phase === 'cargar' && mode === 'mision') ? nextHole() : null;
+      if (nx) { const s = 1 + 0.25 * Math.sin(now / 180); nx.ring.scale.setScalar(s); }
+      holes.forEach(h => { if (h !== nx) h.ring.scale.setScalar(1); });
+      if (phase === 'fortificar' && mode === 'mision') plates.forEach(p => { if (!p.userData.done) p.userData.halo.scale.setScalar(1 + 0.2 * Math.sin(now / 200)); });
+      renderer.render(scene, camera);
+    });
+    $('ar').addEventListener('pointerdown', onTap);
+    $('bMode').onclick = () => { mode = mode === 'mision' ? 'libre' : 'mision'; refreshUI(); };
+    $('bReset').onclick = () => { resetAll(); };
+  } catch (e) {
+    console.error(e);
+    $('bStart').disabled = false; $('bar').style.display = 'none';
+    $('msg').textContent = 'No se pudo iniciar: ' + (e && e.message ? e.message : e) + '. Revisa el permiso de la cámara y la conexión.';
+  }
+}
+$('bStart').onclick = start;
+</script>
+</body>
+</html>
