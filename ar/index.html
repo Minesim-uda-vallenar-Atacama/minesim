@@ -100,17 +100,11 @@ import { MindARThree } from 'mindar-image-three';
 const TARGETS = [
   { z:'frente', w:591,  h:1280 },                                                        // 0  frente completo (foto de referencia)
   { z:'frente', w:591,  h:1280, sim:{ s:0.95698, rot:0.012404, tx:-0.005811, ty:-0.04432 } }, // 1  frente desde más lejos
-  { z:'techo',  w:591,  h:1280, c:[300,640], label:'Techo: malla y pernos' },           // 2
-  { z:'techo',  w:591,  h:1280, c:[295,640], label:'Techo: malla y pernos' },           // 3
-  { z:'techo',  w:1280, h:591,  c:[640,295], label:'Techo: malla y pernos' },           // 4
-  { z:'manga',  w:1280, h:591,  c:[655,230], label:'Manga (vista interior)', circ:0.2 }, // 5
-  { z:'manga',  w:1280, h:591,  c:[640,300], label:'Manga de ventilación', box:[0.75,0.24] }, // 6
-  { z:'manga',  w:1280, h:591,  c:[640,300], label:'Manga de ventilación', box:[0.75,0.24] }, // 7
-  { z:'vent',   w:591,  h:1280, c:[295,590], label:'Ventilador axial', circ:0.38 },      // 8
-  { z:'vent',   w:591,  h:1280, c:[320,550], label:'Ventilador axial', circ:0.36 },      // 9
-  { z:'diacl',  w:591,  h:1280 },                                                        // 10
-  { z:'tolva',  w:591,  h:1280, c:[278,606], label:'Vagón (tolva)', box:[0.78,0.32] },   // 11
-  { z:'tolva',  w:1280, h:591,  c:[640,300], label:'Vagón (tolva)', box:[0.8,0.4] },     // 12
+  { z:'techo',  w:800, h:369, c:[400, 184], label:'Techo: malla y pernos' },   // 2
+  { z:'manga',  w:800, h:369, c:[400, 188], label:'Manga de ventilación', box:[0.75,0.24] }, // 3
+  { z:'vent',   w:369, h:800, c:[184, 369], label:'Ventilador axial', circ:0.38 },      // 4
+  { z:'diacl',  w:369, h:800 },                                          // 5
+  { z:'tolva',  w:369, h:800, c:[174, 379], label:'Vagón (tolva)', box:[0.78,0.32] },   // 6
 ];
 const GRUPOS = ['alivio','ranura1','ranura2','auxiliares','cajas','corona','zapateras'];
 const COL = { alivio:0xf22626, ranura1:0xfacc1a, ranura2:0xccf233, auxiliares:0x1aa673, cajas:0x33bff2, corona:0x9940f2, zapateras:0xf28c1a };
@@ -137,7 +131,7 @@ const HOLES = {
 // Placas de pernos del arco, en la misma foto del frente (px)
 const PLACAS = [[32,140],[290,80],[513,128],[100,285],[258,243],[435,268],[140,347],[254,322],[400,331],[570,350],[35,438],[512,388]];
 // Diaclasas en la foto de la pared (px; 591x1280)
-const DIACL = [[124,775],[427,696],[184,555]];
+const DIACL = [[78, 484], [267, 435], [115, 347]];
 
 const EQUIPOS = [
   { id:'estacion_total', n:'Estación total', ok:true },
@@ -652,7 +646,7 @@ async function start() {
       const md = navigator.mediaDevices, orig = md.getUserMedia.bind(md);
       md.getUserMedia = c => { if (c && c.video && typeof c.video === 'object') { c = Object.assign({}, c, { video: Object.assign({}, c.video, { facingMode:{ ideal:'environment' }, width:{ ideal:1280 }, height:{ ideal:720 } }) }); } return orig(c); };
     } catch(e) {}
-    $('msg').textContent = 'Abriendo la cámara…';
+    $('msg').textContent = 'Preparando el reconocimiento… puede tardar unos segundos. No cierres la página.';
     mindar = new MindARThree({ container: $('ar'), imageTargetSrc: url, uiLoading:'no', uiScanning:'no', uiError:'no', maxTrack:2, filterMinCF:0.0005, filterBeta:0.05, warmupTolerance:3, missTolerance:15 });
     ({ renderer, scene, camera } = mindar);
     const ZN = { frente:'Frente de perforación', techo:'Techo con pernos', manga:'Manga', vent:'Ventilador', diacl:'Pared con diaclasas', tolva:'Vagón' };
