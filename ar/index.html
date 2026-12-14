@@ -210,12 +210,22 @@ async function getTargetBuffer() {
   // 3) compilar la foto en el celular (solo la primera vez)
   $('msg').textContent = 'Preparando el reconocimiento del frente (solo la primera vez)…';
   $('bar').style.display = 'block';
-  if (!(window.MINDAR && window.MINDAR.IMAGE && window.MINDAR.IMAGE.Compiler)) {
+  const findCompiler = () => {
+    const M = window.MINDAR;
+    if (!M) return null;
+    if (typeof M.Compiler === 'function') return M.Compiler;
+    if (M.IMAGE && typeof M.IMAGE.Compiler === 'function') return M.IMAGE.Compiler;
+    return null;
+  };
+  let CompilerClass = findCompiler();
+  if (!CompilerClass) {
     await loadScript('https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js');
+    CompilerClass = findCompiler();
   }
+  if (!CompilerClass) throw new Error('no se encontró el compilador del objetivo (usa el archivo target.mind)');
   const img = new Image(); img.src = 'target.jpg';
   await new Promise((ok, bad) => { img.onload = ok; img.onerror = () => bad(new Error('No se encontró target.jpg')); });
-  const comp = new window.MINDAR.IMAGE.Compiler();
+  const comp = new CompilerClass();
   await comp.compileImageTargets([img], p => { $('bar').firstElementChild.style.width = Math.round(p) + '%'; });
   const data = await comp.exportData();
   mindBuffer = data.buffer ? data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength) : data;
