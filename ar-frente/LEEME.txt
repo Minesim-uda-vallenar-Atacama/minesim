@@ -1,0 +1,12 @@
+MINESIM · Realidad aumentada (versión 1, sin probar con cámara)
+
+Cómo subirla:
+1. En el repositorio "minesim" de GitHub, sube la carpeta "ar" completa (index.html y target.jpg) a la raíz, junto al index.html del juego.
+2. Espera uno o dos minutos y abre en el celular:
+   https://minesim-uda-vallenar-atacama.github.io/minesim/ar/
+3. Presiona "Iniciar cámara". La primera vez tarda en preparar el reconocimiento del frente (queda guardado en el celular).
+4. Apunta al frente de perforación, de frente y a unos dos metros, con buena luz.
+
+Archivos:
+- index.html : la página (escena, pozos, pernos, tronadura, carrito).
+- target.jpg : foto del frente que usa la cámara para reconocerlo. Si cambias el frente, reemplaza esta foto por una nueva.
