@@ -92,7 +92,7 @@
 </div>
 
 <div id="splash">
-  <h2>MINESIM · Realidad aumentada <small style="font-size:12px;color:#888">v5</small></h2>
+  <h2>MINESIM · Realidad aumentada <small style="font-size:12px;color:#888">v6</small></h2>
   <p>Apunta la cámara a la maqueta: el frente de perforación, el techo con los pernos, el ventilador, la manga, la pared con diaclasas y el vagón. Practica el ciclo en el orden del juego.</p>
   <p style="font-size:12px;color:#9fb0c0">Necesita internet y permiso para usar la cámara. Mejor con el celular acostado (horizontal).</p>
   <button id="bStart" class="main">Iniciar cámara</button>
@@ -106,27 +106,15 @@ let THREE = null, MindARThree = null;
 /* ============ DATOS (medidos sobre las fotos de la maqueta) ============ */
 // Fotos objetivo, en el MISMO ORDEN que en target.mind. z = zona; w,h = tamaño de la foto en px.
 const TARGETS = [
-  { z:'frente', w:591, h:1280 },                                                          // 0  0a_frente
-  { z:'frente', w:591, h:1280, sim:{ s:0.95698, rot:0.012404, tx:-0.005811, ty:-0.04432 } }, // 1  0b_frente_lejos
-  { z:'frente', w:591, h:630,  sim:{ s:1, rot:0, tx:0, ty:0.00846 } },                    // 2  0c_frente_cara
-  { z:'frente', w:591, h:470,  sim:{ s:1, rot:0, tx:0, ty:-0.685 } },                     // 3  0d_frente_arco
-  { z:'techo',  w:591, h:1280, c:[300,640], label:'Techo: malla y pernos', plates:'t1', pr:0.07 },   // 4  1_techo_der
-  { z:'techo',  w:1000, h:462, c:[500,231], label:'Techo: malla y pernos', plates:'t2', pr:0.045 },  // 5  2_techo_arco
-  { z:'manga',  w:1000, h:462, c:[500,235], label:'Manga de ventilación', box:[0.8,0.3] },  // 6  3_manga_a
-  { z:'manga',  w:1000, h:462, c:[404,272], label:'Manga (vista interior)', circ:0.22 },   // 7  4_manga_fondo
-  { z:'vent',   w:591, h:1280, c:[295,590], label:'Ventilador axial', circ:0.38 },          // 8  5_vent_frente
-  { z:'vent',   w:591, h:1280, c:[300,560], label:'Ventilador axial', circ:0.36 },          // 9  6_vent_lado
-  { z:'diacl',  w:591, h:1280 },                                                           // 10 7_diaclasas
-  { z:'tolva',  w:591, h:1280, c:[283,596], label:'Vagón (tolva)', box:[0.8,0.34], pile:[283,430,0.26] }, // 11 8_vagon_frente
-  { z:'tolva',  w:1000, h:462, c:[500,250], label:'Vagón (tolva)', box:[0.7,0.5], pile:[470,40,0.22] },   // 12 9_vagon_lado
-  // --- v5: fotos tomadas con el celular, tal como las ve la cámara (nombres n1 a n7) ---
-  { z:'frente', w:1300, h:500, sim:{ s:0.52214, rot:-0.00395, tx:-0.02335, ty:-0.01235 } },   // 13 n1_frente_a
-  { z:'frente', w:1300, h:500, sim:{ s:0.53133, rot:-0.02498, tx:0.04972, ty:-0.02043 } },   // 14 n2_frente_b
-  { z:'techo',  w:1300, h:500, c:[650,250], label:'Techo: malla y pernos', plates:'t3', pr:0.045 },  // 15 n3_techo_a
-  { z:'techo',  w:1300, h:500, c:[650,250], label:'Techo: malla y pernos', plates:'t4', pr:0.045 },  // 16 n4_techo_b
-  { z:'diacl',  w:1300, h:500, sim:{ s:0.51638, rot:-0.07037, tx:-0.00449, ty:-0.00875 } },  // 17 n5_diaclasas
-  { z:'vent',   w:1300, h:500, c:[1090,250], label:'Ventilador axial', circ:0.10 },   // 18 n6_vent_lado
-  { z:'manga',  w:1300, h:500, c:[630,190], label:'Manga de ventilación', box:[0.75,0.25] }, // 19 n7_manga_lado
+  { z:'frente', w:1300, h:500, sim:{ s:0.52214, rot:-0.00395, tx:-0.02335, ty:-0.01235 } },   // 0 a1_frente_a
+  { z:'frente', w:1300, h:500, sim:{ s:0.53133, rot:-0.02498, tx:0.04972, ty:-0.02043 } },   // 1 a2_frente_b
+  { z:'techo',  w:1300, h:500, c:[650,250], label:'Techo: malla y pernos', plates:'t4', pr:0.045 },  // 2 a3_techo
+  { z:'diacl',  w:1300, h:500, sim:{ s:0.51638, rot:-0.07037, tx:-0.00449, ty:-0.00875 } },  // 3 a4_diaclasas
+  { z:'vent',   w:1300, h:500, c:[1090,250], label:'Ventilador axial', circ:0.10 },   // 4 a5_vent_lado
+  { z:'vent',   w:1420, h:480, c:[755,215], label:'Ventilador axial', circ:0.13 },    // 5 a6_vent_frontal
+  { z:'tolva',  w:1420, h:480, c:[715,255], label:'Vagón (tolva)', box:[0.38,0.27], pile:[715,110,0.12] },  // 6 a7_vagon_lado
+  { z:'tolva',  w:1420, h:480, c:[630,200], label:'Vagón (tolva)', box:[0.36,0.30], pile:[630,70,0.11] },   // 7 a8_vagon_34
+  { z:'manga',  w:1300, h:500, c:[630,190], label:'Manga de ventilación', box:[0.75,0.25] }, // 8 a9_manga_lado
 ];
 const GRUPOS = ['alivio','ranura1','ranura2','auxiliares','cajas','corona','zapateras'];
 const COL = { alivio:0xf22626, ranura1:0xfacc1a, ranura2:0xccf233, auxiliares:0x1aa673, cajas:0x33bff2, corona:0x9940f2, zapateras:0xf28c1a };
@@ -154,7 +142,6 @@ const HOLES = {
 const PL_FRENTE = [[32,140],[290,80],[513,128],[100,285],[258,243],[435,268],[140,347],[254,322],[400,331],[570,350],[35,438],[512,388]];
 const PL_T1 = [[140,112],[70,352],[210,347],[385,345],[128,490],[240,498],[365,510],[140,600],[236,614],[355,622],[138,715],[230,740],[352,758]].map(p => [Math.round(p[0]*1.279), Math.round(p[1]*1.279)]);
 const PL_T2 = [[172,152],[497,128],[724,176],[268,298],[448,258],[628,284],[442,318],[582,326],[308,350],[784,350],[965,308],[18,420],[715,383]];
-const PL_T3 = [[458, 131], [644, 163], [871, 208], [474, 321], [630, 368], [839, 414], [469, 509]];
 const PL_T4 = [[0, 170], [549, 94], [951, 132], [200, 371], [504, 287], [826, 302], [512, 378], [761, 371], [284, 445], [1125, 379], [1017, 439]];
 const N_PERNOS = 12;
 const DIACL = [[124,775],[427,696],[184,555]];
@@ -381,7 +368,7 @@ function buildInfo(t, tz) {
     piles.push({ g, rocks, tz });
   }
   if (t.plates) {
-    const set = { t1:PL_T1, t2:PL_T2, t3:PL_T3, t4:PL_T4 }[t.plates];
+    const set = { t1:PL_T1, t2:PL_T2, t4:PL_T4 }[t.plates];
     set.forEach(q => { const pl = makePlate(tz.root, P, q, t.pr); pl.z = tz; });
     addLabel('Placas de pernos', tz, p.x, p.y + (t.h / t.w) * 0.42, 0.02, { libre:true });
   }
@@ -740,7 +727,8 @@ async function start() {
     ({ renderer, scene, camera } = mindar); dbg('4 motor creado');
     ['frente','techo','manga','vent','diacl','tolva'].forEach(id => {
       const t0 = TARGETS.find(t => t.z === id);
-      zones.push({ id, name:ZN[id], tracked:false, cnt:0, root:new THREE.Group(), w:t0.w, h:t0.h, activeIdx:-1, P:(x, y) => new THREE.Vector3((x - t0.w/2) / t0.w, -(y - t0.h/2) / t0.w, 0) });
+      const mw = (id === 'frente' || id === 'diacl') ? 591 : t0.w, mh = (id === 'frente' || id === 'diacl') ? 1280 : t0.h;
+      zones.push({ id, name:ZN[id], tracked:false, cnt:0, root:new THREE.Group(), w:mw, h:mh, activeIdx:-1, P:(x, y) => new THREE.Vector3((x - mw/2) / mw, -(y - mh/2) / mw, 0) });
     });
     const zid = id => zones.find(z => z.id === id);
     const GRACE = 4000;
