@@ -123,6 +123,20 @@
     .pie{margin:6px 0}.pie svg{width:30px;height:30px}.lema{font-size:.9rem}.aviso{display:none}
     .franja{height:80px}
   }
+
+  /* Pie institucional y créditos */
+  .uda{margin:12px 0 0;padding-top:10px;border-top:1.5px solid rgba(70,160,255,.35);text-align:center}
+  .uda img{display:block;height:44px;width:auto;margin:0 auto 8px}
+  .uda .inst{margin:0;color:#dfe8f5;font-size:.82rem;font-weight:600}
+  .uda .carrera{margin:2px 0 0;color:var(--tenue);font-size:.72rem}
+  .uda .copy{margin:8px 0 0;color:#62738c;font-size:.68rem}
+  .btn-cred{margin:8px auto 0;display:inline-block;background:none;border:1.5px solid rgba(70,160,255,.5);
+    color:#cfe3ff;font:inherit;font-size:.78rem;padding:6px 16px;border-radius:20px;cursor:pointer}
+  .btn-cred:hover,.btn-cred:focus-visible{border-color:#7cc0ff;outline:none}
+  .cred-lista{max-height:52vh;overflow:auto;margin:0 0 10px;padding:0;list-style:none;font-size:.86rem;line-height:1.45;color:#cfd9e8}
+  .cred-lista li{margin:0 0 12px}
+  .cred-lista b{color:#fff}
+  .cred-lista small{display:block;color:var(--tenue)}
 </style>
 </head>
 <body>
@@ -201,6 +215,13 @@
     </div>
     <p class="lema">Aprende, explora y vive la minería</p>
     <p class="aviso">Para la realidad aumentada se necesita permitir el acceso a la cámara.</p>
+
+    <div class="uda">
+      <img src="uda-logo.png" alt="Universidad de Atacama" onerror="this.style.display='none'">
+      <p class="inst">Universidad de Atacama · sede Vallenar</p>
+      <p class="carrera">Técnico Universitario en Minas · Trabajo de titulación</p>
+      <p class="copy">© 2026 Equipo MINESIM. Todos los derechos reservados.</p>
+    </div>
     </div>
   </main>
 </div>
