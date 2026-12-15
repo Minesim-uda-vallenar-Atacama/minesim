@@ -8,39 +8,45 @@
   html, body { margin:0; height:100%; background:#10151c; color:#fff; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; overflow:hidden; -webkit-user-select:none; user-select:none; touch-action:manipulation; }
   #ar { position:fixed; inset:0; width:100%; height:100%; overflow:hidden; }
   #ar video, #ar canvas { position:absolute; left:0; top:0; }
-  .panel { position:fixed; z-index:20; background:rgba(10,16,24,.78); border:1px solid rgba(255,255,255,.16); border-radius:10px; padding:6px 10px; }
-  #top { top:6px; left:6px; right:6px; }
-  #top h1 { font-size:11px; margin:0 0 2px; letter-spacing:.06em; color:#ffb347; text-transform:uppercase; }
-  #top p { margin:0; font-size:13px; line-height:1.25; }
-  #stat { margin-top:3px; font-size:11px; color:#aab8c6; display:flex; gap:12px; flex-wrap:wrap; }
-  #hint { position:fixed; z-index:19; left:50%; transform:translateX(-50%); top:84px; font-size:12px; padding:4px 10px; border-radius:14px; background:rgba(201,42,42,.88); white-space:nowrap; display:none; }
+  .panel { position:fixed; z-index:20; background:rgba(10,16,24,.72); border:1px solid rgba(255,255,255,.14); border-radius:8px; padding:3px 8px; }
+  #top { top:4px; left:4px; right:4px; line-height:1.2; }
+  #top h1 { display:inline; font-size:10px; margin:0 6px 0 0; letter-spacing:.05em; color:#ffb347; text-transform:uppercase; }
+  #top p { display:inline; margin:0; font-size:12px; }
+  #stat { display:inline; margin-left:8px; font-size:10px; color:#aab8c6; }
+  #stat span { margin-right:8px; }
+  #hint { position:fixed; z-index:19; right:6px; top:30px; font-size:10px; padding:2px 8px; border-radius:10px; background:rgba(201,42,42,.85); max-width:55%; display:none; }
   #hint.ok { background:rgba(43,138,62,.85); }
-  #bottom { position:fixed; z-index:20; left:6px; right:6px; bottom:8px; display:flex; gap:6px; align-items:center; justify-content:center; flex-wrap:wrap; }
-  button { font:inherit; font-size:13px; font-weight:600; border:0; border-radius:9px; padding:9px 12px; color:#fff; background:rgba(45,59,77,.94); }
-  button.main { background:#d9480f; font-size:16px; padding:11px 20px; }
+  #bottom { position:fixed; z-index:20; left:4px; right:4px; bottom:4px; display:flex; gap:4px; align-items:center; justify-content:center; flex-wrap:wrap; }
+  button { font:inherit; font-size:11px; font-weight:600; border:0; border-radius:8px; padding:6px 9px; color:#fff; background:rgba(45,59,77,.92); }
+  button.main { background:#d9480f; font-size:13px; padding:8px 16px; }
   button.ok { background:#2b8a3e; }
   button.on { background:#1c7ed6; }
-  #toast { position:fixed; left:10px; right:10px; top:130px; z-index:25; text-align:center; pointer-events:none; opacity:0; transition:opacity .25s; }
-  #toast span { display:inline-block; padding:8px 14px; border-radius:10px; font-size:14px; font-weight:600; background:#c92a2a; }
+  button.small { background:rgba(45,59,77,.92); }
+  #toast { position:fixed; left:8px; right:8px; top:52px; z-index:25; text-align:center; pointer-events:none; opacity:0; transition:opacity .25s; }
+  #toast span { display:inline-block; padding:5px 10px; border-radius:9px; font-size:12px; font-weight:600; background:#c92a2a; }
   #toast.good span { background:#2b8a3e; }
-  #tip { position:fixed; left:8px; right:8px; bottom:58px; z-index:22; display:none; background:rgba(10,16,24,.9); border:1px solid #1c7ed6; border-radius:10px; padding:7px 10px; font-size:13px; line-height:1.3; }
+  #tip { position:fixed; left:6px; right:6px; bottom:36px; z-index:22; display:none; background:rgba(10,16,24,.88); border:1px solid #1c7ed6; border-radius:8px; padding:4px 8px; font-size:11px; line-height:1.25; }
   #tip b { color:#74c0fc; }
-  #choice { position:fixed; left:8px; right:8px; bottom:58px; z-index:23; display:none; background:rgba(10,16,24,.93); border:1px solid #ffb347; border-radius:10px; padding:8px 10px; }
-  #choice div.t { font-size:13px; margin-bottom:6px; color:#ffd8a8; }
-  #choice .row { display:flex; gap:6px; flex-wrap:wrap; }
-  #legend { position:fixed; left:6px; top:118px; z-index:18; display:none; flex-direction:column; gap:3px; pointer-events:none; }
-  #legend span { font-size:11px; padding:2px 7px 2px 5px; border-radius:11px; background:rgba(10,16,24,.78); display:flex; align-items:center; gap:5px; }
-  #legend i { display:inline-block; width:11px; height:11px; border-radius:50%; border:1px solid #fff; }
+  #choice { position:fixed; left:6px; right:6px; bottom:36px; z-index:23; display:none; background:rgba(10,16,24,.9); border:1px solid #ffb347; border-radius:8px; padding:4px 8px; }
+  #choice div.t { font-size:11px; margin-bottom:3px; color:#ffd8a8; }
+  #choice .row { display:flex; gap:4px; flex-wrap:wrap; }
+  #choice button { font-size:11px; padding:5px 8px; }
+  #choice button.done { background:#2b8a3e; }
+  #legend { position:fixed; left:4px; top:30px; z-index:18; display:none; flex-direction:column; gap:1px; pointer-events:none; }
+  #legend span { font-size:9px; padding:1px 6px 1px 3px; border-radius:9px; background:rgba(10,16,24,.7); display:flex; align-items:center; gap:4px; }
+  #legend i { display:inline-block; width:8px; height:8px; border-radius:50%; border:1px solid #fff; }
   #labels { position:fixed; inset:0; z-index:17; pointer-events:none; overflow:hidden; }
-  #labels div { position:absolute; transform:translate(-50%,-50%); font-size:11px; font-weight:700; padding:2px 6px; border-radius:9px; background:rgba(10,16,24,.82); border:1px solid rgba(255,255,255,.5); white-space:nowrap; display:none; }
+  #labels div { position:absolute; transform:translate(-50%,-50%); font-size:10px; font-weight:700; padding:1px 5px; border-radius:8px; background:rgba(10,16,24,.8); border:1px solid rgba(255,255,255,.45); white-space:nowrap; display:none; }
   #flash { position:fixed; inset:0; background:#fff; opacity:0; z-index:30; pointer-events:none; }
-  #count { position:fixed; inset:0; z-index:31; display:none; align-items:center; justify-content:center; font-size:140px; font-weight:800; color:#ffa94d; text-shadow:0 0 24px #000; pointer-events:none; }
-  #splash { position:fixed; inset:0; z-index:50; background:#10151c; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; gap:14px; }
-  #splash h2 { margin:0; font-size:26px; color:#ffb347; }
-  #splash p { margin:0; max-width:520px; color:#c5d0db; line-height:1.4; font-size:15px; }
-  #msg { font-size:14px; color:#ffd8a8; min-height:20px; max-width:520px; }
-  #adj { position:fixed; left:8px; right:8px; bottom:58px; z-index:40; display:none; }
-  #adj label { display:block; font-size:12px; margin-top:6px; color:#c5d0db; }
+  #fx { position:fixed; inset:0; z-index:29; pointer-events:none; }
+  #count { position:fixed; inset:0; z-index:31; display:none; align-items:center; justify-content:center; font-size:110px; font-weight:800; color:#ffa94d; text-shadow:0 0 24px #000; pointer-events:none; }
+  #splash { position:fixed; inset:0; z-index:50; background:#10151c; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:16px; gap:10px; overflow:auto; }
+  #splash h2 { margin:0; font-size:22px; color:#ffb347; }
+  #splash p { margin:0; max-width:520px; color:#c5d0db; line-height:1.35; font-size:14px; }
+  #splash button { font-size:16px; padding:10px 22px; }
+  #msg { font-size:13px; color:#ffd8a8; min-height:18px; max-width:520px; }
+  #adj { position:fixed; left:6px; right:6px; bottom:36px; z-index:40; display:none; }
+  #adj label { display:block; font-size:11px; margin-top:4px; color:#c5d0db; }
   #adj input[type=range] { width:100%; }
 </style>
 <script type="importmap">
@@ -57,11 +63,10 @@
 <div id="ar"></div>
 <div id="labels"></div>
 <div id="legend"></div>
+<canvas id="fx"></canvas>
 
 <div id="top" class="panel" style="display:none">
-  <h1 id="stepTitle">Paso</h1>
-  <p id="stepText"></p>
-  <div id="stat"><span id="stA"></span><span id="stE"></span><span id="stT"></span></div>
+  <h1 id="stepTitle">Paso</h1><p id="stepText"></p><span id="stat"><span id="stA"></span><span id="stE"></span><span id="stT"></span></span>
 </div>
 <div id="hint"></div>
 <div id="toast"><span id="toastTxt"></span></div>
@@ -71,10 +76,11 @@
 <div id="count"></div>
 
 <div id="adj" class="panel">
-  <b style="font-size:13px">Ajuste</b>
+  <b style="font-size:12px">Ajuste</b>
   <label>Tamaño de los círculos: <span id="v_holeR"></span><input id="holeR" type="range" min="0.008" max="0.04" step="0.001"></label>
   <label>Altura del piso (frente): <span id="v_floorY"></span><input id="floorY" type="range" min="-1.2" max="-0.1" step="0.01"></label>
-  <div style="margin-top:8px"><button id="adjReset">Valores originales</button></div>
+  <label>Distancia de los equipos de topografía: <span id="v_topoZ"></span><input id="topoZ" type="range" min="0.6" max="3.5" step="0.05"></label>
+  <div style="margin-top:6px"><button id="adjReset">Valores originales</button></div>
 </div>
 
 <div id="bottom" style="display:none">
@@ -86,26 +92,33 @@
 </div>
 
 <div id="splash">
-  <h2>MINESIM · Realidad aumentada <small style="font-size:12px;color:#888">v3e</small></h2>
+  <h2>MINESIM · Realidad aumentada <small style="font-size:12px;color:#888">v4</small></h2>
   <p>Apunta la cámara a la maqueta: el frente de perforación, el techo con los pernos, el ventilador, la manga, la pared con diaclasas y el vagón. Practica el ciclo en el orden del juego.</p>
-  <p style="font-size:13px;color:#9fb0c0">Necesita internet y permiso para usar la cámara.</p>
+  <p style="font-size:12px;color:#9fb0c0">Necesita internet y permiso para usar la cámara. Mejor con el celular acostado (horizontal).</p>
   <button id="bStart" class="main">Iniciar cámara</button>
-  <div id="msg"></div><div id="dbg" style="font-size:11px;color:#8ca0b3;max-width:520px;text-align:left;white-space:pre-wrap"></div>
+  <div id="msg"></div>
+  <div id="dbg" style="font-size:10px;color:#8ca0b3;max-width:520px;text-align:left;white-space:pre-wrap"></div>
 </div>
 
 <script type="module">
 let THREE = null, MindARThree = null;
 
 /* ============ DATOS (medidos sobre las fotos de la maqueta) ============ */
-// Fotos objetivo (mismo orden que en target.mind). z = zona de la maqueta; w,h = tamaño de la foto en px.
+// Fotos objetivo, en el MISMO ORDEN que en target.mind. z = zona; w,h = tamaño de la foto en px.
 const TARGETS = [
-  { z:'frente', w:591,  h:1280 },                                                        // 0  frente completo (foto de referencia)
-  { z:'frente', w:591,  h:1280, sim:{ s:0.95698, rot:0.012404, tx:-0.005811, ty:-0.04432 } }, // 1  frente desde más lejos
-  { z:'techo',  w:800, h:369, c:[400, 184], label:'Techo: malla y pernos' },   // 2
-  { z:'manga',  w:800, h:369, c:[400, 188], label:'Manga de ventilación', box:[0.75,0.24] }, // 3
-  { z:'vent',   w:369, h:800, c:[184, 369], label:'Ventilador axial', circ:0.38 },      // 4
-  { z:'diacl',  w:369, h:800 },                                          // 5
-  { z:'tolva',  w:369, h:800, c:[174, 379], label:'Vagón (tolva)', box:[0.78,0.32] },   // 6
+  { z:'frente', w:591, h:1280 },                                                          // 0  0a_frente
+  { z:'frente', w:591, h:1280, sim:{ s:0.95698, rot:0.012404, tx:-0.005811, ty:-0.04432 } }, // 1  0b_frente_lejos
+  { z:'frente', w:591, h:630,  sim:{ s:1, rot:0, tx:0, ty:0.00846 } },                    // 2  0c_frente_cara
+  { z:'frente', w:591, h:470,  sim:{ s:1, rot:0, tx:0, ty:-0.685 } },                     // 3  0d_frente_arco
+  { z:'techo',  w:591, h:1280, c:[300,640], label:'Techo: malla y pernos', plates:'t1', pr:0.07 },   // 4  1_techo_der
+  { z:'techo',  w:1000, h:462, c:[500,231], label:'Techo: malla y pernos', plates:'t2', pr:0.045 },  // 5  2_techo_arco
+  { z:'manga',  w:1000, h:462, c:[500,235], label:'Manga de ventilación', box:[0.8,0.3] },  // 6  3_manga_a
+  { z:'manga',  w:1000, h:462, c:[404,272], label:'Manga (vista interior)', circ:0.22 },   // 7  4_manga_fondo
+  { z:'vent',   w:591, h:1280, c:[295,590], label:'Ventilador axial', circ:0.38 },          // 8  5_vent_frente
+  { z:'vent',   w:591, h:1280, c:[300,560], label:'Ventilador axial', circ:0.36 },          // 9  6_vent_lado
+  { z:'diacl',  w:591, h:1280 },                                                           // 10 7_diaclasas
+  { z:'tolva',  w:591, h:1280, c:[283,596], label:'Vagón (tolva)', box:[0.8,0.34], pile:[283,430,0.26] }, // 11 8_vagon_frente
+  { z:'tolva',  w:1000, h:462, c:[500,250], label:'Vagón (tolva)', box:[0.7,0.5], pile:[470,40,0.22] },   // 12 9_vagon_lado
 ];
 const GRUPOS = ['alivio','ranura1','ranura2','auxiliares','cajas','corona','zapateras'];
 const COL = { alivio:0xf22626, ranura1:0xfacc1a, ranura2:0xccf233, auxiliares:0x1aa673, cajas:0x33bff2, corona:0x9940f2, zapateras:0xf28c1a };
@@ -119,7 +132,7 @@ const INFO = {
   corona:'Corona: tiros del techo. Definen el contorno superior y cuidan la estabilidad del arco.',
   zapateras:'Zapateras: tiros del piso. Definen el nivel del piso y detonan al final de la secuencia.',
 };
-// Posición de cada tiro en la foto del frente completo (px; 591x1280). 1 = posición estimada (en la maqueta no se ve el orificio).
+// Tiros en la foto del frente completo (px; 591x1280). 3.º valor = posición estimada.
 const HOLES = {
   alivio:[[302,670]],
   ranura1:[[303,638],[265,671],[337,673],[300,706]],
@@ -129,31 +142,38 @@ const HOLES = {
   corona:[[305,370],[449,419],[548,535],[155,419,1],[56,535,1]],
   zapateras:[[37,921],[177,918],[297,915],[417,913,1],[536,910]],
 };
-// Placas de pernos del arco, en la misma foto del frente (px)
-const PLACAS = [[32,140],[290,80],[513,128],[100,285],[258,243],[435,268],[140,347],[254,322],[400,331],[570,350],[35,438],[512,388]];
-// Diaclasas en la foto de la pared (px; 591x1280)
-const DIACL = [[78, 484], [267, 435], [115, 347]];
+// Placas de pernos: arco del frente (foto 591x1280) y las dos fotos del techo
+const PL_FRENTE = [[32,140],[290,80],[513,128],[100,285],[258,243],[435,268],[140,347],[254,322],[400,331],[570,350],[35,438],[512,388]];
+const PL_T1 = [[140,112],[70,352],[210,347],[385,345],[128,490],[240,498],[365,510],[140,600],[236,614],[355,622],[138,715],[230,740],[352,758]].map(p => [Math.round(p[0]*1.279), Math.round(p[1]*1.279)]);
+const PL_T2 = [[172,152],[497,128],[724,176],[268,298],[448,258],[628,284],[442,318],[582,326],[308,350],[784,350],[965,308],[18,420],[715,383]];
+const N_PERNOS = 12;
+const DIACL = [[124,775],[427,696],[184,555]];
+const AXIS_PX = [302, 330, 945];   // x del eje, y superior, y del piso (foto del frente)
 
 const EQUIPOS = [
-  { id:'estacion_total', n:'Estación total', ok:true },
-  { id:'nivel_digital', n:'Nivel digital', razon:'El nivel digital mide diferencias de altura con una mira, pero no marca el eje ni la malla de perforación.' },
-  { id:'distanciometro', n:'Distanciómetro láser', razon:'Mide distancias cortas, pero no permite marcar la malla ni controlar la gradiente.' },
+  { id:'estacion_total', n:'Estación total', ok:true, why:'La estación total controla el eje y las coordenadas desde afuera de la galería.' },
+  { id:'nivel_laser', n:'Nivel láser', ok:true, why:'El nivel láser proyecta sobre el frente el eje y la línea de gradiente.' },
+  { id:'nivel_digital', n:'Nivel digital', razon:'El nivel digital mide diferencias de altura con una mira, pero no marca el eje ni la gradiente en el frente.' },
+  { id:'distanciometro', n:'Distanciómetro láser', razon:'Mide distancias cortas, pero no marca el eje ni la gradiente.' },
   { id:'gps', n:'Receptor GPS', razon:'El GPS necesita señal de satélites y no funciona bajo tierra.' },
 ];
 const ORDEN_PERF = ['perforadora','barra','broca'];
 const N_PERF = { perforadora:'Perforadora manual', barra:'Barra de perforación', broca:'Broca' };
 
-const DEF = { holeR:0.017, floorY:-0.52 };
+const DEF = { holeR:0.017, floorY:-0.52, topoZ:1.3 };
 let cfg = Object.assign({}, DEF);
-try { const s = localStorage.getItem('minesim_ar_cfg4'); if (s) cfg = Object.assign(cfg, JSON.parse(s)); } catch(e) {}
-const saveCfg = () => { try { localStorage.setItem('minesim_ar_cfg4', JSON.stringify(cfg)); } catch(e) {} };
+try { const s = localStorage.getItem('minesim_ar_cfg5'); if (s) cfg = Object.assign(cfg, JSON.parse(s)); } catch(e) {}
+const saveCfg = () => { try { localStorage.setItem('minesim_ar_cfg5', JSON.stringify(cfg)); } catch(e) {} };
 
 const $ = id => document.getElementById(id);
 const dbg = t => { const e = $('dbg'); if (e) e.textContent += ((performance.now()/1000).toFixed(1)) + 's  ' + t + '\n'; };
 window.addEventListener('error', e => dbg('ERROR: ' + (e.message || e)));
 window.addEventListener('unhandledrejection', e => dbg('ERROR: ' + (e.reason && e.reason.message || e.reason)));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const nextFrame = () => new Promise(r => requestAnimationFrame(r));
 const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const ease = k => 1 - Math.pow(1 - k, 3);
+async function tw(ms, fn, id) { const t0 = performance.now(); for (;;) { const k = Math.min(1, (performance.now() - t0) / ms); fn(k); if (k >= 1) return true; await nextFrame(); if (id !== undefined && id !== runId) return false; } }
 
 /* ============ SONIDO (sintetizado) ============ */
 let actx = null;
@@ -182,12 +202,13 @@ const sPlace = () => beep(520, .1, .12, 'triangle');
 const sOk = () => { beep(660,.1,.12); setTimeout(()=>beep(880,.14,.12),90); };
 const sErr = () => beep(150, .25, .2, 'sawtooth');
 const sClang = () => { beep(900,.08,.1,'square'); setTimeout(()=>beep(600,.12,.08,'square'),60); };
+const sDrill = () => beep(110 + Math.random()*40, .07, .12, 'sawtooth');
 
 /* ============ INTERFAZ ============ */
 let toastT = null;
 function toast(msg, good=false) {
   const t = $('toast'); $('toastTxt').textContent = msg; t.className = good ? 'good' : ''; t.style.opacity = 1;
-  clearTimeout(toastT); toastT = setTimeout(() => t.style.opacity = 0, 2600);
+  clearTimeout(toastT); toastT = setTimeout(() => t.style.opacity = 0, 2800);
 }
 function setStep(title, text) { $('stepTitle').textContent = title; $('stepText').textContent = text; }
 function setMain(label, cls='main', fn=null) {
@@ -196,25 +217,23 @@ function setMain(label, cls='main', fn=null) {
   b.textContent = label; b.className = cls; b.style.display = ''; b.onclick = fn;
 }
 function hideTip() { $('tip').style.display = 'none'; }
-function showTip(name, info) { const t = $('tip'); t.innerHTML = '<b>' + name + '</b><br>' + info; t.style.display = 'block'; }
+function showTip(name, info) { const t = $('tip'); t.innerHTML = '<b>' + name + '</b> · ' + info; t.style.display = 'block'; }
 function showChoice(title, items, onPick) {
   const c = $('choice'); c.innerHTML = ''; const t = document.createElement('div'); t.className = 't'; t.textContent = title; c.appendChild(t);
   const row = document.createElement('div'); row.className = 'row'; c.appendChild(row);
-  items.forEach(it => { const b = document.createElement('button'); b.textContent = it.n; b.onclick = () => onPick(it); row.appendChild(b); });
+  items.forEach(it => { const b = document.createElement('button'); b.textContent = it.n; if (it.done) b.className = 'done'; b.onclick = () => onPick(it); row.appendChild(b); });
   c.style.display = 'block'; hideTip();
 }
 function hideChoice() { $('choice').style.display = 'none'; }
 
 /* ============ ESCENA ============ */
-let renderer, scene, camera, mindar, Z0; const tr = [], anchs = [];
+let renderer, scene, camera, mindar, Z0, ZD;
+const tr = [], anchs = [], tzs = [], lostAt = [];
 const zones = [];
-const holes = [];          // todos los tiros
-const plates = [];         // placas de pernos
-const diacl = [];          // estacas de diaclasas
-const hot = [];            // zonas informativas (ventilador, manga, vagón)
-const debris = [], puffs = [], anim = [], labels = [];
-let cart = null, estacion = null, ZD = null;
-let holesVisible = false;
+const holes = [], plates = [], diacl = [], hot = [], piles = [];
+const debris = [], puffs = [], anim = [], labels = [], fanSpins = [];
+let holesVisible = false, texSmoke, texSpark, runId = 0;
+const topo = { objs:[], est:false, niv:false };
 
 function sprTex(inner, outer) {
   const c = document.createElement('canvas'); c.width = c.height = 64;
@@ -223,13 +242,13 @@ function sprTex(inner, outer) {
   g.fillStyle = gr; g.fillRect(0,0,64,64);
   return new THREE.CanvasTexture(c);
 }
-let texSmoke, texSpark;
 const mat = (color, op=1) => new THREE.MeshBasicMaterial({ color, transparent:true, opacity:op, side:THREE.DoubleSide, depthTest:false });
+const std = (color, extra={}) => new THREE.MeshStandardMaterial(Object.assign({ color, metalness:.3, roughness:.6 }, extra));
 
-function addLabel(text, zone, x, y, z=0.02) {
+function addLabel(text, zone, x, y, z=0.02, flags={}) {
   const el = document.createElement('div'); el.textContent = text; $('labels').appendChild(el);
   const o = new THREE.Object3D(); o.position.set(x, y, z); zone.root.add(o);
-  labels.push({ el, o, zone });
+  const l = Object.assign({ el, o, zone }, flags); labels.push(l); return l;
 }
 
 function buildScene() {
@@ -237,7 +256,7 @@ function buildScene() {
   const dl = new THREE.DirectionalLight(0xffffff, 1.3); dl.position.set(0.5, 1, 1.5); scene.add(dl);
   texSmoke = sprTex('rgba(90,90,90,0.9)', 'rgba(60,60,60,0)');
   texSpark = sprTex('rgba(255,220,120,1)', 'rgba(255,120,0,0)');
-  buildHoles(); buildPlates(); buildDiacl(); buildCart();
+  buildHoles(); buildFrentePlates(); buildDiacl();
 }
 
 /* ----- los 29 tiros ----- */
@@ -250,18 +269,15 @@ function buildHoles() {
       const disc = new THREE.Mesh(new THREE.CircleGeometry(1, 28), mat(COL[g], 1)); disc.renderOrder = 11; grp.add(disc);
       const dark = new THREE.Mesh(new THREE.CircleGeometry(1, 20), mat(0x15191f, 1)); dark.renderOrder = 12; dark.visible = false; grp.add(dark);
       const dot = new THREE.Mesh(new THREE.CircleGeometry(1, 14), mat(0xffffff, 1)); dot.renderOrder = 13; dot.visible = false; grp.add(dot);
-      const hit = new THREE.Mesh(new THREE.CircleGeometry(0.032, 10), new THREE.MeshBasicMaterial({ visible:false }));
-      grp.add(hit);
+      const hit = new THREE.Mesh(new THREE.CircleGeometry(0.034, 10), new THREE.MeshBasicMaterial({ visible:false })); grp.add(hit);
       const h = { g, grp, out, disc, dark, dot, hit, x:pos.x, y:pos.y, perf:false, loaded:false, cart:null };
-      hit.userData = { kind:'hole', h };
-      holes.push(h);
+      hit.userData = { kind:'hole', h }; holes.push(h);
     });
   });
   sizeHoles();
-  // etiquetas por grupo (modo libre)
   GRUPOS.forEach(g => {
     const hs = holes.filter(h => h.g === g); const cx = hs.reduce((s,h)=>s+h.x,0)/hs.length, cy = hs.reduce((s,h)=>s+h.y,0)/hs.length;
-    const l = { text:NOMBRE[g], g }; addLabel(NOMBRE[g], Z0, g === 'alivio' ? cx + 0.07 : cx, g === 'alivio' ? cy + 0.0 : cy - 0.055); labels[labels.length-1].libre = true; labels[labels.length-1].needHoles = true;
+    addLabel(NOMBRE[g], Z0, g === 'alivio' ? cx + 0.08 : cx, g === 'alivio' ? cy : cy - 0.05, 0.02, { libre:true, needHoles:true });
   });
 }
 function sizeHoles() {
@@ -272,36 +288,35 @@ function sizeHoles() {
 }
 const groupHoles = g => holes.filter(h => h.g === g);
 
-/* ----- placas de pernos (zona techo) ----- */
-function buildPlates() {
-  const Z = Z0;
-  PLACAS.forEach(p => {
-    const pos = Z.P(p[0], p[1]);
-    const g = new THREE.Group(); g.position.set(pos.x, pos.y, 0.004); Z.root.add(g);
-    const out = new THREE.Mesh(new THREE.CircleGeometry(0.055, 24), mat(0xffffff, .9)); out.renderOrder = 10; g.add(out);
-    const disc = new THREE.Mesh(new THREE.CircleGeometry(0.047, 24), mat(0xffd43b, .55)); disc.renderOrder = 11; g.add(disc);
-    const hit = new THREE.Mesh(new THREE.CircleGeometry(0.07, 10), new THREE.MeshBasicMaterial({ visible:false })); g.add(hit);
-    const bolt = new THREE.Group(); bolt.visible = false; g.add(bolt);
-    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.2, 10), new THREE.MeshStandardMaterial({ color:0xced4da, metalness:.8, roughness:.3 }));
-    shaft.rotation.x = Math.PI/2; bolt.add(shaft);
-    const head = new THREE.Mesh(new THREE.TorusGeometry(0.017, 0.006, 8, 16), new THREE.MeshStandardMaterial({ color:0xe9ecef, metalness:.8, roughness:.3 }));
-    head.position.z = 0.1; bolt.add(head); bolt.position.z = 0.4;
-    const pl = { g, disc, out, bolt, done:false };
-    hit.userData = { kind:'plate', pl }; plates.push(pl);
-  });
-  { const q = Z.P(300, 30); addLabel('Placas de pernos (arco)', Z, q.x, q.y, 0.02); } const L = labels[labels.length-1]; L.libre = true;
+/* ----- placas de pernos (en el frente y en las fotos del techo) ----- */
+function makePlate(root, P, p, r) {
+  const pos = P(p[0], p[1]); const k = r / 0.055;
+  const g = new THREE.Group(); g.position.set(pos.x, pos.y, 0.004); root.add(g);
+  const out = new THREE.Mesh(new THREE.CircleGeometry(r, 24), mat(0xffffff, .9)); out.renderOrder = 10; g.add(out);
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(r * 0.86, 24), mat(0xffd43b, .55)); disc.renderOrder = 11; g.add(disc);
+  const hit = new THREE.Mesh(new THREE.CircleGeometry(r * 1.3, 10), new THREE.MeshBasicMaterial({ visible:false })); g.add(hit);
+  const bolt = new THREE.Group(); bolt.visible = false; g.add(bolt);
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.008*k, 0.008*k, 0.2*k, 10), std(0xced4da, { metalness:.8, roughness:.3 })); shaft.rotation.x = Math.PI/2; bolt.add(shaft);
+  const head = new THREE.Mesh(new THREE.TorusGeometry(0.017*k, 0.006*k, 8, 16), std(0xe9ecef, { metalness:.8, roughness:.3 })); head.position.z = 0.1*k; bolt.add(head);
+  bolt.position.z = 0.4 * k;
+  const pl = { g, disc, out, bolt, done:false, k, z:null };
+  hit.userData = { kind:'plate', pl }; plates.push(pl); return pl;
+}
+function buildFrentePlates() {
+  PL_FRENTE.forEach(p => { const pl = makePlate(Z0.root, Z0.P, p, 0.055); pl.z = Z0; });
+  const q = Z0.P(300, 30); addLabel('Placas de pernos', Z0, q.x, q.y, 0.02, { libre:true });
 }
 function insertBolt(pl) {
   pl.done = true; sClang(); pl.bolt.visible = true;
-  const t0 = performance.now();
+  const t0 = performance.now(), k = pl.k;
   anim.push(t => {
-    const k = Math.min(1, (t - t0) / 800), e = 1 - Math.pow(1 - k, 3);
-    pl.bolt.position.z = 0.4 + (0.05 - 0.4) * e;
-    if (k >= 1) { pl.disc.material.color.set(0x37b24d); pl.disc.material.opacity = .8; return true; }
+    const kk = Math.min(1, (t - t0) / 800), e = ease(kk);
+    pl.bolt.position.z = (0.4 + (0.05 - 0.4) * e) * k;
+    if (kk >= 1) { pl.disc.material.color.set(0x37b24d); pl.disc.material.opacity = .8; return true; }
   });
 }
 
-/* ----- diaclasas (zona pared) ----- */
+/* ----- diaclasas (pared) ----- */
 function buildDiacl() {
   const Z = ZD;
   DIACL.forEach((p, i) => {
@@ -311,113 +326,179 @@ function buildDiacl() {
     const disc = new THREE.Mesh(new THREE.CircleGeometry(0.042, 24), mat(0xf2cc0c, .95)); disc.renderOrder = 11; g.add(disc);
     const hit = new THREE.Mesh(new THREE.CircleGeometry(0.08, 10), new THREE.MeshBasicMaterial({ visible:false })); g.add(hit);
     const d = { g, disc, n:i + 1, done:false }; hit.userData = { kind:'diacl', d }; diacl.push(d);
-    addLabel('Diaclasa D' + (i + 1), Z, pos.x, pos.y + 0.075, 0.02); labels[labels.length-1].libre = true;
+    addLabel('Diaclasa D' + (i + 1), Z, pos.x, pos.y + 0.075, 0.02, { libre:true });
   });
 }
 
-/* ----- zonas informativas: techo, manga, ventilador, vagón (una por foto objetivo) ----- */
+/* ----- zonas informativas: techo, manga, ventilador, vagón (una por foto) ----- */
 const INFO_Z = {
   techo:{ n:'Techo con malla y pernos', i:'La malla de acero y los pernos con placa sostienen el techo y las paredes de la galería para que no caiga roca suelta.', c:0x37b24d },
   manga:{ n:'Manga de ventilación', i:'La manga conduce el aire del ventilador hasta el frente de trabajo. Se instala primero la manga y después el ventilador sobre la entrada.', c:0xf08c00 },
   vent:{ n:'Ventilador axial', i:'El ventilador impulsa aire fresco por la manga hasta cerca del frente. Evacua los gases y el polvo que quedan después de la tronadura.', c:0x1c7ed6 },
   tolva:{ n:'Vagón (tolva)', i:'El vagón sobre ruedas retira la roca tronada. Se carga con el escombro y se saca de la galería para volcarlo afuera.', c:0x74c0fc },
 };
-const fanSpins = [];
+const ROCK_COLS = [0x6b625a, 0x80776e, 0x4f4842, 0x938a80, 0x5d554e];
+function makeRock(r) {
+  const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), std(ROCK_COLS[Math.floor(Math.random()*ROCK_COLS.length)], { metalness:0, roughness:1, flatShading:true }));
+  m.scale.set(0.8 + Math.random()*0.7, 0.6 + Math.random()*0.6, 0.7 + Math.random()*0.6);
+  m.rotation.set(Math.random()*3, Math.random()*3, Math.random()*3); return m;
+}
 function buildInfo(t, tz) {
   const d = INFO_Z[t.z]; if (!d) return;
   const P = (x, y) => new THREE.Vector3((x - t.w/2) / t.w, -(y - t.h/2) / t.w, 0);
+  tz.P = P;
   const p = P(t.c[0], t.c[1]);
-  const geo = t.circ ? new THREE.CircleGeometry(t.circ, 40) : t.box ? new THREE.PlaneGeometry(t.box[0], t.box[1]) : new THREE.PlaneGeometry(0.8, 0.5);
-  const m = new THREE.Mesh(geo, mat(d.c, .26)); m.position.set(p.x, p.y, 0.004); m.renderOrder = 9; tz.root.add(m);
-  m.userData = { kind:'hot', name:d.n, info:d.i }; hot.push({ m, Z:tz });
-  addLabel(t.label || d.n, tz, p.x, p.y, 0.02); labels[labels.length-1].libre = true;
-  if (t.z === 'vent') {
-    const sp = new THREE.Group(); sp.visible = false; sp.position.z = 0.01; m.add(sp);
-    for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(new THREE.PlaneGeometry(t.circ * 0.9, t.circ * 0.2), mat(0xffffff, .6)); b.position.x = t.circ * 0.45; const w = new THREE.Group(); w.rotation.z = i * Math.PI * 2 / 3; w.add(b); sp.add(w); }
-    fanSpins.push(sp);
+  if (t.z !== 'techo') {
+    const geo = t.circ ? new THREE.CircleGeometry(t.circ, 40) : new THREE.PlaneGeometry(t.box[0], t.box[1]);
+    const m = new THREE.Mesh(geo, mat(d.c, .26)); m.position.set(p.x, p.y, 0.004); m.renderOrder = 9; tz.root.add(m);
+    m.userData = { kind:'hot', name:d.n, info:d.i, zid:t.z }; hot.push({ m, Z:tz, zid:t.z });
+    if (t.z === 'vent') {
+      const sp = new THREE.Group(); sp.visible = false; sp.position.z = 0.01; m.add(sp);
+      for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(new THREE.PlaneGeometry(t.circ * 0.9, t.circ * 0.2), mat(0xffffff, .6)); b.position.x = t.circ * 0.45; const w = new THREE.Group(); w.rotation.z = i * Math.PI * 2 / 3; w.add(b); sp.add(w); }
+      fanSpins.push(sp);
+    }
+  }
+  addLabel(t.label || d.n, tz, p.x, t.z === 'techo' ? p.y : p.y - (t.circ ? t.circ : t.box[1] / 2) - 0.03, 0.02, { libre:true });
+  if (t.z === 'tolva') { // montón de estéril sobre el vagón real
+    const pp = P(t.pile[0], t.pile[1]), rad = t.pile[2];
+    const g = new THREE.Group(); g.position.set(pp.x, pp.y, 0.02); g.visible = false; tz.root.add(g);
+    const rocks = [];
+    for (let i = 0; i < 22; i++) {
+      const a = Math.random() * Math.PI * 2, rr = Math.sqrt(Math.random()) * rad;
+      const rk = makeRock(0.03 + Math.random() * 0.035); const hx = Math.cos(a) * rr, hy = Math.sin(a) * rr * 0.55, hz = 0.03 + (1 - rr / rad) * 0.08;
+      rk.userData.rest = new THREE.Vector3(hx, hy, hz); rk.position.set(hx, hy + 0.6, hz); g.add(rk); rocks.push(rk);
+    }
+    piles.push({ g, rocks, tz });
+  }
+  if (t.plates) {
+    const set = t.plates === 't1' ? PL_T1 : PL_T2;
+    set.forEach(q => { const pl = makePlate(tz.root, P, q, t.pr); pl.z = tz; });
+    addLabel('Placas de pernos', tz, p.x, p.y + (t.h / t.w) * 0.42, 0.02, { libre:true });
   }
 }
 function setFan(on) { fanOn = on; fanSpins.forEach(sp => sp.visible = on); }
 
-/* ----- estación total, carrito ----- */
-function buildEstacion() {
-  if (estacion) return;
-  estacion = new THREE.Group();
-  const m = c => new THREE.MeshStandardMaterial({ color:c, metalness:.4, roughness:.5 });
-  [[-.025,0],[.025,0],[0,.03]].forEach(([x, z]) => { const l = new THREE.Mesh(new THREE.CylinderGeometry(.004,.004,.14,6), m(0x343a40)); l.position.set(x, .07, z); l.rotation.z = x * 4; estacion.add(l); });
-  const body = new THREE.Mesh(new THREE.BoxGeometry(.05,.07,.05), m(0xf59f00)); body.position.y = .17; estacion.add(body);
-  const tel = new THREE.Mesh(new THREE.CylinderGeometry(.011,.011,.07,10), m(0x212529)); tel.rotation.x = Math.PI/2; tel.position.set(0,.18,-.05); estacion.add(tel);
-  estacion.scale.setScalar(1.6); estacion.position.set(0, cfg.floorY, 0.5); Z0.root.add(estacion);
-  const pts = [new THREE.Vector3(0, cfg.floorY + .28, .45), Z0.P(302, 670).setZ(0)];
-  const beam = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color:0xff3b30, depthTest:false }));
-  beam.renderOrder = 14; Z0.root.add(beam); estacion.userData.beam = beam;
-  addLabel('Estación total', Z0, 0, cfg.floorY + .36, 0.5); labels[labels.length-1].mision = true;
+/* ----- perforadora (la del juego: jackleg con pata neumática) ----- */
+function cyl(parent, r, len, pos, color, rotX=true) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 14), std(color)); if (rotX) m.rotation.x = Math.PI/2; m.position.set(pos[0], pos[1], pos[2]); parent.add(m); return m;
 }
-function buildCart() {
-  cart = new THREE.Group();
-  const hop = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.1, 0.15, 4, 1), new THREE.MeshStandardMaterial({ color:0x495057, metalness:.5, roughness:.5 }));
-  hop.rotation.y = Math.PI/4; hop.position.y = 0.11; cart.add(hop);
-  const base = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.025, 0.2), new THREE.MeshStandardMaterial({ color:0x343a40 })); base.position.y = 0.03; cart.add(base);
-  [[-.09,-.09],[.09,-.09],[-.09,.09],[.09,.09]].forEach(([x, z]) => {
-    const w = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.02, 14), new THREE.MeshStandardMaterial({ color:0x212529 }));
-    w.rotation.z = Math.PI/2; w.position.set(x * 1.2, 0.025, z); cart.add(w);
-  });
-  const load = new THREE.Group(); load.visible = false;
-  for (let i = 0; i < 9; i++) {
-    const r = new THREE.Mesh(new THREE.IcosahedronGeometry(0.022 + Math.random()*0.02, 0), new THREE.MeshStandardMaterial({ color:0x7a6f66, roughness:1, flatShading:true }));
-    r.position.set((Math.random()-.5)*0.13, 0.19 + Math.random()*0.03, (Math.random()-.5)*0.13); load.add(r);
+function rod(parent, a, b, r, color) {
+  const A = new THREE.Vector3(a[0], a[1], a[2]), B = new THREE.Vector3(b[0], b[1], b[2]);
+  const len = A.distanceTo(B); const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 10), std(color));
+  m.position.copy(A.clone().add(B).multiplyScalar(0.5)); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()); parent.add(m); return m;
+}
+function buildDrill(hAxis) {
+  const S = 0.27, h = Math.max(0.4, hAxis / S);
+  const root = new THREE.Group(), m = new THREE.Group(); m.scale.setScalar(S); m.position.z = 1.29 * S; root.add(m);
+  const nar = 0xf28514, gris = 0x383b42, acero = 0xb8bcc7, negro = 0x0d0d10, amar = 0xe0b814;
+  cyl(m, 0.075, 0.62, [0, h, 0.31], nar); cyl(m, 0.086, 0.14, [0, h, 0.12], gris); cyl(m, 0.056, 0.14, [0, h, -0.07], acero);
+  const sp = new THREE.Mesh(new THREE.SphereGeometry(0.085, 14, 10), std(nar)); sp.scale.set(1, 1, 0.7); sp.position.set(0, h, 0.63); m.add(sp);
+  rod(m, [0, h + 0.06, 0.5], [0, h + 0.2, 0.56], 0.017, gris); rod(m, [-0.1, h + 0.2, 0.56], [0.1, h + 0.2, 0.56], 0.02, negro);
+  cyl(m, 0.045, 0.18, [0, h + 0.11, 0.28], gris, false);
+  for (let i = 0; i < 5; i++) cyl(m, 0.082, 0.012, [0, h, 0.2 + i * 0.09], 0xcc6b0d);
+  rod(m, [0.12, h - 0.02, 0.5], [0.2, h * 0.5, 0.75], 0.018, negro); rod(m, [0.2, h * 0.5, 0.75], [0.25, 0.03, 1.0], 0.018, negro);
+  const top = [0, h - 0.08, 0.28], pie = [0, 0.02, 0.28 + h * 0.5 + 0.12];
+  const mid = [0, top[1] + (pie[1] - top[1]) * 0.55, top[2] + (pie[2] - top[2]) * 0.55];
+  rod(m, top, mid, 0.04, amar); rod(m, mid, pie, 0.027, acero); cyl(m, 0.1, 0.02, [pie[0], 0.015, pie[2]], acero, false);
+  cyl(m, 0.032, 0.05, [0, h, -0.16], gris);
+  rod(m, [0, h, -0.14], [0, h, -1.2], 0.017, acero);
+  cyl(m, 0.036, 0.08, [0, h, -1.24], gris);
+  return root;
+}
+async function perforarGrupo(g) {
+  const id = runId; busy = true;
+  for (const h of groupHoles(g)) {
+    if (id !== runId) return;
+    const d = buildDrill(h.y - cfg.floorY); Z0.root.add(d);
+    const z0 = 0.32, zT = -0.012;
+    d.position.set(h.x, cfg.floorY, z0);
+    if (!await tw(240, k => d.position.z = z0 + (zT - z0) * ease(k), id)) return;
+    let last = 0;
+    if (!await tw(320, k => {
+      d.position.x = h.x + Math.sin(k * 90) * 0.003; d.position.z = zT + Math.sin(k * 120) * 0.004;
+      const now = performance.now(); if (now - last > 70) { last = now; sDrill(); addPuff(texSmoke, new THREE.Vector3(h.x, h.y, 0.03), new THREE.Vector3((Math.random()-.5)*0.2, (Math.random()-.5)*0.2, 0.2), 0.05, 1.1, 2.4, 0xcccccc); }
+    }, id)) return;
+    h.perf = true; h.dark.visible = true; Z0.root.remove(d);
+    await tw(60, () => {}, id);
   }
-  cart.add(load); cart.userData.load = load; cart.visible = false; cart.scale.setScalar(1.5);
-  Z0.root.add(cart);
+  busy = false; refreshUI();
 }
 
-/* ============ CARGA DE UN TIRO ============ */
-function makeCartridge() {
-  const g = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.08, 14), new THREE.MeshStandardMaterial({ color:0xe8590c, roughness:.7 }));
-  body.rotation.x = Math.PI/2; g.add(body);
-  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.0115, 0.0115, 0.012, 14), new THREE.MeshStandardMaterial({ color:0x1971c2 }));
-  cap.rotation.x = Math.PI/2; cap.position.z = 0.046; g.add(cap);
-  return g;
+/* ----- topografía: estación total afuera + nivel láser que marca eje y gradiente ----- */
+function tripod(parent, h) {
+  [[-.03,0],[.03,0],[0,.04]].forEach(([x, z]) => { const l = new THREE.Mesh(new THREE.CylinderGeometry(.004,.004,h,6), std(0x343a40)); l.position.set(x * 1.5, h / 2, z * 1.5); l.rotation.z = x * 3; parent.add(l); });
 }
-function loadHole(h) {
-  h.loaded = true; sPlace();
-  const c = makeCartridge(); c.position.set(h.x, h.y, 0.17); Z0.root.add(c); h.cart = c;
-  const t0 = performance.now();
-  anim.push(t => {
-    const k = Math.min(1, (t - t0) / 600), e = 1 - Math.pow(1 - k, 3);
-    c.position.z = 0.17 * (1 - e);
-    if (k >= 1) { h.dot.visible = true; return true; }
-  });
+function addTopoLabel(text, x, y, z) { const l = addLabel(text, Z0, x, y, z, { mision:true }); topo.objs.push(l); return l; }
+function buildEstacion() {
+  const g = new THREE.Group(); tripod(g, 0.17);
+  const body = new THREE.Mesh(new THREE.BoxGeometry(.06, .08, .06), std(0xf59f00)); body.position.y = .21; g.add(body);
+  const tel = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, .08, 10), std(0x212529)); tel.rotation.x = Math.PI/2; tel.position.set(0, .22, -.05); g.add(tel);
+  g.scale.setScalar(1.6); g.position.set(-0.3, cfg.floorY, cfg.topoZ + 0.5); Z0.root.add(g); topo.objs.push({ o:g, remove:true });
+  addTopoLabel('Estación total (afuera de la maqueta)', -0.3, cfg.floorY + 0.5, cfg.topoZ + 0.5);
 }
-function perforarGrupo(g) {
-  groupHoles(g).forEach((h, i) => setTimeout(() => { h.perf = true; h.dark.visible = true; beep(300 + i * 40, .08, .1, 'square'); }, i * 90));
+function buildNivel() {
+  const g = new THREE.Group(); tripod(g, 0.15);
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .08, 14), std(0xe03131)); body.position.y = .2; g.add(body);
+  const head = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, .03, 12), std(0x212529)); head.position.y = .26; g.add(head);
+  g.scale.setScalar(1.6); g.position.set(0.18, cfg.floorY, cfg.topoZ); Z0.root.add(g); topo.objs.push({ o:g, remove:true });
+  const a = Z0.P(AXIS_PX[0], 0).x, yTop = -(AXIS_PX[1] - 640) / 591, yFloor = -(AXIS_PX[2] - 640) / 591;
+  const lm = () => new THREE.MeshBasicMaterial({ color:0xff2d2d, transparent:true, opacity:.85, depthTest:false, side:THREE.DoubleSide });
+  const eje = new THREE.Mesh(new THREE.PlaneGeometry(0.007, yTop - yFloor), lm()); eje.position.set(a, (yTop + yFloor) / 2, 0.01); eje.renderOrder = 15; Z0.root.add(eje); topo.objs.push({ o:eje, remove:true });
+  const gr = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.007), lm()); gr.position.set(0, yFloor, 0.01); gr.renderOrder = 15; Z0.root.add(gr); topo.objs.push({ o:gr, remove:true });
+  const beam = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0.18, cfg.floorY + 0.33, cfg.topoZ), new THREE.Vector3(a, 0, 0.01)]), new THREE.LineBasicMaterial({ color:0xff2d2d, depthTest:false }));
+  beam.renderOrder = 15; Z0.root.add(beam); topo.objs.push({ o:beam, remove:true });
+  addTopoLabel('Nivel láser', 0.18, cfg.floorY + 0.5, cfg.topoZ);
+  addTopoLabel('Eje', a + 0.06, yTop - 0.05, 0.02); addTopoLabel('Línea de gradiente', 0.3, yFloor + 0.05, 0.02);
+}
+function clearTopo() {
+  topo.objs.forEach(o => { if (o.remove) Z0.root.remove(o.o); else { o.el.remove(); Z0.root.remove(o.o); const i = labels.indexOf(o); if (i >= 0) labels.splice(i, 1); } });
+  topo.objs.length = 0; topo.est = topo.niv = false;
 }
 
-/* ============ TRONADURA ============ */
+/* ============ TRONADURA: efecto en pantalla (se ve aunque se pierda el seguimiento) ============ */
 function addPuff(tex, pos, vel, size, life, grow, color, additive=false) {
   const m = new THREE.SpriteMaterial({ map:tex, transparent:true, depthWrite:false, color, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending, opacity:.9 });
   const s = new THREE.Sprite(m); s.position.copy(pos); s.scale.setScalar(size); Z0.root.add(s);
   puffs.push({ s, vel, life, age:0, size, grow, base:.9 });
 }
+function fx2D() {
+  const cv = $('fx'), ctx = cv.getContext('2d'), W = cv.width = window.innerWidth || 800, H = cv.height = window.innerHeight || 400;
+  let ox = W / 2, oy = H * 0.55;
+  try { if (Z0.tracked) { const v = Z0.P(302, 670); v.z = 0.05; Z0.root.localToWorld(v); v.project(camera); if (v.z < 1) { ox = (v.x * .5 + .5) * W; oy = (-v.y * .5 + .5) * H; } } } catch(e) {}
+  const R = Math.min(W, H), P = [];
+  for (let i = 0; i < 110; i++) { const a = Math.random() * 6.283, sp = 250 + Math.random() * 800; P.push({ t:'s', x:ox, y:oy, vx:Math.cos(a) * sp, vy:Math.sin(a) * sp - 150, life:0.5 + Math.random() * 1, r:1.5 + Math.random() * 3, c:Math.random() < .5 ? '255,200,60' : '255,120,20' }); }
+  for (let i = 0; i < 45; i++) { const a = Math.random() * 6.283, sp = 200 + Math.random() * 650; P.push({ t:'r', x:ox, y:oy, vx:Math.cos(a) * sp, vy:Math.sin(a) * sp - 350, life:1.4 + Math.random() * 1.2, r:5 + Math.random() * 13, rot:Math.random() * 6, vr:(Math.random() - .5) * 12, c:['107,98,90','128,119,110','79,72,66','147,138,128'][i % 4] }); }
+  for (let i = 0; i < 26; i++) { const a = Math.random() * 6.283, sp = 30 + Math.random() * 150; P.push({ t:'m', x:ox + (Math.random() - .5) * 60, y:oy + (Math.random() - .5) * 40, vx:Math.cos(a) * sp, vy:Math.sin(a) * sp - 40, life:2.6 + Math.random() * 1.2, r:R * (0.06 + Math.random() * 0.08) }); }
+  const t0 = performance.now();
+  (function loop() {
+    const t = (performance.now() - t0) / 1000, dt = 1 / 60; ctx.clearRect(0, 0, W, H);
+    if (t < 0.7) { const k = t / 0.7, rr = R * (0.1 + 0.55 * ease(k)); const g = ctx.createRadialGradient(ox, oy, 0, ox, oy, rr); g.addColorStop(0, `rgba(255,255,230,${1 - k})`); g.addColorStop(0.4, `rgba(255,170,40,${0.9 * (1 - k)})`); g.addColorStop(1, 'rgba(120,30,0,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ox, oy, rr, 0, 7); ctx.fill();
+      ctx.strokeStyle = `rgba(255,230,180,${0.8 * (1 - k)})`; ctx.lineWidth = 6 * (1 - k) + 1; ctx.beginPath(); ctx.arc(ox, oy, R * 1.1 * ease(k), 0, 7); ctx.stroke(); }
+    P.forEach(p => {
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.t === 'm') { p.vx *= 0.985; p.vy *= 0.985; const k = t / p.life; if (k > 1) return; ctx.fillStyle = `rgba(70,66,62,${0.5 * (1 - k)})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (0.6 + k), 0, 7); ctx.fill(); return; }
+      p.vy += (p.t === 'r' ? 1500 : 900) * dt; const k = t / p.life; if (k > 1) return;
+      if (p.t === 's') { ctx.fillStyle = `rgba(${p.c},${1 - k})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+      else { p.rot += p.vr * dt; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = `rgba(${p.c},${Math.min(1, 2 * (1 - k))})`; ctx.beginPath(); ctx.moveTo(-p.r, -p.r * .4); ctx.lineTo(p.r * .2, -p.r); ctx.lineTo(p.r, p.r * .3); ctx.lineTo(-p.r * .3, p.r); ctx.closePath(); ctx.fill(); ctx.restore(); }
+    });
+    if (t < 3.9) requestAnimationFrame(loop); else ctx.clearRect(0, 0, W, H);
+  })();
+}
 function explode() {
-  boom();
+  boom(); fx2D();
   const fl = $('flash'); fl.style.transition = 'none'; fl.style.opacity = 1;
   requestAnimationFrame(() => { fl.style.transition = 'opacity .9s'; fl.style.opacity = 0; });
   const ar = $('ar'); let k = 0;
-  const sh = setInterval(() => { k++; ar.style.transform = `translate(${(Math.random()-.5)*16}px,${(Math.random()-.5)*16}px)`; if (k > 14) { clearInterval(sh); ar.style.transform = ''; } }, 40);
+  const sh = setInterval(() => { k++; ar.style.transform = `translate(${(Math.random()-.5)*22}px,${(Math.random()-.5)*22}px)`; if (k > 18) { clearInterval(sh); ar.style.transform = ''; } }, 40);
   const V = THREE.Vector3;
-  for (let i = 0; i < 30; i++) addPuff(texSpark, new V(0, 0, 0.05), new V((Math.random()-.5)*1.3, (Math.random()-.2)*1.2, 0.4 + Math.random()*1.4), 0.06 + Math.random()*0.06, 0.7 + Math.random()*0.5, 0.6, 0xffffff, true);
-  for (let i = 0; i < 70; i++) {
+  for (let i = 0; i < 24; i++) addPuff(texSpark, new V(0, 0, 0.05), new V((Math.random()-.5)*1.3, (Math.random()-.2)*1.2, 0.4 + Math.random()*1.4), 0.06 + Math.random()*0.06, 0.7 + Math.random()*0.5, 0.6, 0xffffff, true);
+  for (let i = 0; i < 40; i++) {
     const h = holes[Math.floor(Math.random()*holes.length)];
     addPuff(texSmoke, new V(h.x + (Math.random()-.5)*0.1, h.y + (Math.random()-.5)*0.1, 0.05), new V((Math.random()-.5)*0.25, 0.05 + Math.random()*0.15, 0.15 + Math.random()*0.5), 0.14, 5 + Math.random()*3, 3.2, 0xffffff);
   }
-  const mt = new THREE.MeshStandardMaterial({ color:0x7a6f66, roughness:1, flatShading:true });
-  for (let i = 0; i < 50; i++) {
-    const h = holes[Math.floor(Math.random()*holes.length)];
-    const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.016 + Math.random()*0.035, 0), mt);
-    m.position.set(h.x, h.y, 0.03); m.userData = { kind:'debris' };
-    m.rotation.set(Math.random()*3, Math.random()*3, Math.random()*3); Z0.root.add(m);
+  for (let i = 0; i < 34; i++) {
+    const h = holes[Math.floor(Math.random()*holes.length)]; const m = makeRock(0.012 + Math.random()*0.022);
+    m.position.set(h.x, h.y, 0.03); m.userData.kind = 'debris'; Z0.root.add(m);
     debris.push({ m, v:new V((Math.random()-.5)*0.5, 0.2 + Math.random()*0.5, 0.45 + Math.random()*0.9), r:new V(Math.random()*8, Math.random()*8, 0), rest:false });
   }
   holes.forEach(h => { if (h.cart) h.cart.visible = false; h.dot.visible = false; h.disc.material.opacity = .35; h.out.material.opacity = .4; });
@@ -428,9 +509,8 @@ function stepPhysics(dt) {
     if (d.rest) return;
     d.v.y -= 1.6 * dt; d.m.position.addScaledVector(d.v, dt);
     d.m.rotation.x += d.r.x * dt; d.m.rotation.y += d.r.y * dt;
-    const fy = cfg.floorY + 0.03;
-    if (d.m.position.y < fy) { d.m.position.y = fy; d.v.y *= -0.28; d.v.x *= .6; d.v.z *= .6; d.r.multiplyScalar(.5);
-      if (Math.abs(d.v.y) < 0.05 && d.v.length() < 0.12) d.rest = true; }
+    const fy = cfg.floorY + 0.02;
+    if (d.m.position.y < fy) { d.m.position.y = fy; d.v.y *= -0.28; d.v.x *= .6; d.v.z *= .6; d.r.multiplyScalar(.5); if (Math.abs(d.v.y) < 0.05 && d.v.length() < 0.12) d.rest = true; }
     if (d.m.position.z > 0.75) { d.m.position.z = 0.75; d.v.z *= -0.2; }
   });
   for (let i = puffs.length - 1; i >= 0; i--) {
@@ -445,140 +525,118 @@ function stepPhysics(dt) {
 
 /* ============ MISION (orden del juego) ============ */
 let mode = 'mision', phase = 'topo', errors = 0, tStart = 0, busy = false;
-let perfStep = 0, perfMontada = false, cargaIdx = 0;
+let perfStep = 0, perfMontada = false, cargaIdx = 0, vagonCargado = false;
 const CARGA_ORDEN = GRUPOS.filter(g => g !== 'alivio');
-const NEED = { topo:'frente', diacl:'diacl', perf:'frente', carga:'frente', tronar:'frente', vent:'vent', transp:'frente', fort:'frente' };
+const NEED = { topo:['frente'], diacl:['diacl'], perf:['frente'], carga:['frente'], tronar:['frente'], vent:['vent'], transp:['tolva'], fort:['frente','techo'] };
+const ZN = { frente:'Frente de perforación', techo:'Techo con pernos', manga:'Manga', vent:'Ventilador', diacl:'Pared con diaclasas', tolva:'Vagón' };
 
 function err(msg) { errors++; sErr(); toast(msg); refreshUI(); }
-
 function resetAll() {
+  runId++;
   holes.forEach(h => { h.perf = false; h.loaded = false; h.dark.visible = false; h.dot.visible = false; h.disc.material.opacity = 1; h.out.material.opacity = .95; if (h.cart) { Z0.root.remove(h.cart); h.cart = null; } });
-  plates.forEach(p => { p.done = false; p.bolt.visible = false; p.bolt.position.z = 0.4; p.disc.material.color.set(0xffd43b); p.disc.material.opacity = .55; });
+  plates.forEach(p => { p.done = false; p.bolt.visible = false; p.bolt.position.z = 0.4 * p.k; p.disc.material.color.set(0xffd43b); p.disc.material.opacity = .55; });
   diacl.forEach(d => { d.done = false; d.disc.material.color.set(0xf2cc0c); });
   debris.forEach(d => Z0.root.remove(d.m)); debris.length = 0;
   puffs.forEach(p => Z0.root.remove(p.s)); puffs.length = 0;
-  cart.visible = false; cart.userData.load.visible = false; anim.length = 0;
-  if (estacion) { Z0.root.remove(estacion); Z0.root.remove(estacion.userData.beam); estacion = null; labels.filter(l => l.mision).forEach(l => { l.el.remove(); Z0.root.remove(l.o); }); for (let i = labels.length - 1; i >= 0; i--) if (labels[i].mision) labels.splice(i, 1); }
-  errors = 0; setFan(false); busy = false; tStart = 0; perfStep = 0; perfMontada = false; cargaIdx = 0;
-  holesVisible = false; phase = 'topo'; refreshUI();
+  piles.forEach(p => { p.g.visible = false; p.rocks.forEach(r => r.position.copy(r.userData.rest).add(new THREE.Vector3(0, 0.6, 0))); });
+  anim.length = 0; clearTopo(); setFan(false);
+  errors = 0; busy = false; tStart = 0; perfStep = 0; perfMontada = false; cargaIdx = 0; vagonCargado = false; holesVisible = false; phase = 'topo'; refreshUI();
 }
 function nextPhase(p) { phase = p; refreshUI(); }
+const nPernos = () => plates.filter(p => p.done).length;
 
 function refreshUI() {
   const lib = mode === 'libre';
-  $('bMode').textContent = lib ? 'Volver a la misión' : 'Modo libre';
-  $('bMode').className = lib ? 'on' : '';
+  $('bMode').textContent = lib ? 'Volver a la misión' : 'Modo libre'; $('bMode').className = lib ? 'on' : '';
   $('bSkip').style.display = lib ? 'none' : '';
   hideChoice(); setMain(null);
   $('stA').textContent = ''; $('stE').textContent = lib ? '' : 'Errores: ' + errors; $('stT').textContent = '';
   const showHoles = lib || holesVisible;
   holes.forEach(h => { h.grp.visible = showHoles; });
-  const leg = $('legend'); leg.style.display = showHoles ? 'flex' : 'none';
-  hot.forEach(o => { o.m.visible = lib; });
+  $('legend').style.display = (showHoles && (lib || phase === 'perf' || phase === 'carga')) ? 'flex' : 'none';
+  hot.forEach(o => { o.m.visible = lib || (phase === 'transp' && !vagonCargado && o.zid === 'tolva'); });
   plates.forEach(p => { p.g.visible = lib || phase === 'fort' || p.done; });
   diacl.forEach(d => { d.g.visible = lib || phase === 'diacl' || d.done; });
-  if (lib) {
-    holes.forEach(h => { h.disc.material.opacity = 1; });
-    setStep('Modo libre', 'Mira el frente, el techo, el ventilador, la manga, la pared o el vagón. Toca un círculo o una zona para ver qué es.');
-    refreshHint(); return;
-  }
+  if (lib) { holes.forEach(h => { h.disc.material.opacity = 1; }); setStep('Modo libre', 'Mira cada zona de la maqueta y toca un círculo para ver qué es.'); refreshHint(); return; }
   const nH = holes.filter(h => h.loaded).length;
   if (phase === 'topo') {
-    setStep('1 · Topografía', 'Elige el equipo correcto para marcar el eje y la malla de perforación en el frente.');
-    showChoice('¿Qué equipo se instala en el punto de control?', shuffle(EQUIPOS), it => {
+    const faltan = EQUIPOS.filter(e => e.ok && !(e.id === 'estacion_total' ? topo.est : topo.niv)).length;
+    setStep('1 · Topografía', 'Elige los equipos correctos para marcar el eje y la gradiente (faltan ' + faltan + ').');
+    showChoice('¿Qué equipos se instalan?', shuffle(EQUIPOS.map(e => Object.assign({}, e, { done:(e.id === 'estacion_total' && topo.est) || (e.id === 'nivel_laser' && topo.niv) }))), it => {
+      if (it.done) return;
       if (!it.ok) { err(it.razon); return; }
-      holesVisible = true; buildEstacion(); sOk(); toast('Topografía: se marcaron los tiros en el frente', true); tStart = tStart || performance.now(); nextPhase('diacl');
+      sOk(); toast(it.why, true); tStart = tStart || performance.now();
+      if (it.id === 'estacion_total') { topo.est = true; buildEstacion(); } else { topo.niv = true; buildNivel(); holesVisible = true; }
+      if (topo.est && topo.niv) nextPhase('diacl'); else refreshUI();
     });
   } else if (phase === 'diacl') {
     const n = diacl.filter(d => d.done).length;
     setStep('1 · Topografía', 'Registra las diaclasas: apunta a la pared con relieve y toca D1, D2 y D3.');
-    $('stA').textContent = `Diaclasas registradas: ${n} de 3`;
-    setMain('Omitir diaclasas', 'small', () => nextPhase('perf'));
+    $('stA').textContent = `Diaclasas: ${n} de 3`; setMain('Omitir diaclasas', 'small', () => nextPhase('perf'));
   } else if (phase === 'perf') {
     if (!perfMontada) {
       setStep('2 · Perforación', 'Monta el equipo en este orden: perforadora, barra y broca.');
-      showChoice('Toca las piezas en orden', shuffle(ORDEN_PERF.map(i => ({ id:i, n:N_PERF[i] }))).filter(it => ORDEN_PERF.indexOf(it.id) >= perfStep), it => {
+      showChoice('Toca las piezas en orden', ORDEN_PERF.filter(i => ORDEN_PERF.indexOf(i) >= perfStep).map(i => ({ id:i, n:N_PERF[i] })), it => {
         if (it.id !== ORDEN_PERF[perfStep]) { err('Orden incorrecto: primero la perforadora, luego la barra y al final la broca'); return; }
         perfStep++; sPlace(); if (perfStep >= ORDEN_PERF.length) { perfMontada = true; toast('Equipo montado', true); } refreshUI();
       });
     } else {
       const n = GRUPOS.filter(g => groupHoles(g).every(h => h.perf)).length;
-      setStep('2 · Perforación', 'Perfora los tiros: toca un tiro de cada grupo de color y se perfora el grupo completo.');
-      $('stA').textContent = `Grupos perforados: ${n} de ${GRUPOS.length}`;
+      setStep('2 · Perforación', 'Toca un tiro de cada grupo de color: la perforadora hace el grupo completo.');
+      $('stA').textContent = `Grupos: ${n} de ${GRUPOS.length}`;
       if (n === GRUPOS.length) { toast('Perforación completa', true); sOk(); nextPhase('carga'); }
     }
   } else if (phase === 'carga') {
     const g = CARGA_ORDEN[cargaIdx];
     if (!g) { nextPhase('tronar'); return; }
-    setStep('3 · Tronadura: carga', `Carga los tiros del grupo ${NOMBRE[g]} (parpadean). Se carga del centro hacia afuera. El alivio no se carga.`);
-    $('stA').textContent = `Tiros cargados: ${nH} de ${holes.length - 1}`;
+    setStep('3 · Tronadura: carga', `Carga el grupo ${NOMBRE[g]} (parpadea), del centro hacia afuera. El alivio no se carga.`);
+    $('stA').textContent = `Cargados: ${nH} de ${holes.length - 1}`;
     holes.forEach(h => { h.disc.material.opacity = (h.g === g || h.g === 'alivio' || h.loaded) ? 1 : 0.3; });
   } else if (phase === 'tronar') {
-    setStep('3 · Tronadura', 'Todos los tiros están cargados. Verifica que nadie esté cerca y presiona TRONAR.');
-    setMain('TRONAR', 'main', startBlast);
+    setStep('3 · Tronadura', 'Todos los tiros están cargados. Verifica que nadie esté cerca y presiona TRONAR.'); setMain('TRONAR', 'main', startBlast);
   } else if (phase === 'vent') {
-    setStep('4 · Ventilación', 'Quedan gases y polvo. Apunta al ventilador, enciéndelo con su interruptor y presiona el botón cuando funcione.');
-    setMain('Ya encendí el ventilador', 'ok', () => {
-      if (fanOn) return; setFan(true); setMain(null); sOk(); toast('Ventilando… el aire evacúa los gases', true);
-      setTimeout(() => nextPhase('transp'), 3500);
-    });
+    setStep('4 · Ventilación', 'Quedan gases y polvo. Apunta al ventilador, enciéndelo con su interruptor y presiona el botón.');
+    setMain('Ya encendí el ventilador', 'ok', () => { if (fanOn) return; setFan(true); setMain(null); sOk(); toast('Ventilando… el aire evacúa los gases', true); setTimeout(() => nextPhase('transp'), 3500); });
   } else if (phase === 'transp') {
-    setStep('5 · Carguío y transporte', 'El carro entra al frente. Toca el escombro para cargarlo y luego el carro sale.');
-    if (!cart.visible && !busy) startCart();
+    if (!vagonCargado) setStep('5 · Carguío y transporte', 'Apunta al vagón de la maqueta y tócalo para cargar el estéril de la tronadura.');
+    else { setStep('5 · Carguío y transporte', 'El vagón está cargado. Retíralo de la galería y presiona el botón.'); setMain('Ya retiré el vagón', 'ok', () => { sOk(); debris.forEach(d => Z0.root.remove(d.m)); debris.length = 0; nextPhase('fort'); }); }
   } else if (phase === 'fort') {
-    const n = plates.filter(p => p.done).length;
-    setStep('6 · Fortificación', 'Apunta al techo y toca cada placa para colocar su perno y sujetar la malla.');
-    $('stA').textContent = `Pernos colocados: ${n} de ${plates.length}`;
-    if (n === plates.length) { toast('Fortificación completa', true); sOk(); nextPhase('fin'); }
+    const n = nPernos();
+    setStep('6 · Fortificación', 'Apunta al techo o al arco del frente y toca cada placa para colocar su perno.');
+    $('stA').textContent = `Pernos: ${n} de ${N_PERNOS}`;
+    if (n >= N_PERNOS) { toast('Fortificación completa', true); sOk(); nextPhase('fin'); }
   } else {
     const s = Math.round((performance.now() - tStart) / 1000);
-    setStep('Ciclo completo', 'Completaste topografía, perforación, tronadura, ventilación, carguío y transporte, y fortificación.');
-    $('stE').textContent = 'Errores: ' + errors; $('stT').textContent = 'Tiempo: ' + Math.floor(s/60) + ' min ' + (s%60) + ' s';
-    setMain('Repetir', 'ok', resetAll);
+    setStep('Ciclo completo', 'Completaste topografía, perforación, tronadura, ventilación, carguío y fortificación.');
+    $('stE').textContent = 'Errores: ' + errors; $('stT').textContent = 'Tiempo: ' + Math.floor(s/60) + ' min ' + (s%60) + ' s'; setMain('Repetir', 'ok', resetAll);
   }
   refreshHint();
 }
+let hintT = null;
 function refreshHint() {
-  const h = $('hint');
-  const need = mode === 'libre' ? null : NEED[phase];
+  const h = $('hint'); clearTimeout(hintT);
   const tracked = zones.filter(z => z.tracked).map(z => z.name);
-  if (mode === 'libre') { h.style.display = tracked.length ? 'none' : 'block'; h.className = ''; h.textContent = 'Apunta la cámara a una zona de la maqueta'; return; }
-  if (!need) { h.style.display = 'none'; return; }
-  const z = zones.find(z => z.id === need);
-  if (z.tracked) { h.style.display = 'block'; h.className = 'ok'; h.textContent = '✓ ' + z.name; setTimeout(() => { if (h.className === 'ok') h.style.display = 'none'; }, 1500); }
-  else { h.style.display = 'block'; h.className = ''; h.textContent = 'Apunta la cámara a: ' + z.name; }
+  if (mode === 'libre') { h.style.display = tracked.length ? 'none' : 'block'; h.className = ''; h.textContent = 'Apunta a una zona de la maqueta'; return; }
+  const need = NEED[phase]; if (!need) { h.style.display = 'none'; return; }
+  const zs = need.map(id => zones.find(z => z.id === id)), okz = zs.find(z => z.tracked);
+  if (okz) { h.style.display = 'block'; h.className = 'ok'; h.textContent = '✓ ' + okz.name; hintT = setTimeout(() => { h.style.display = 'none'; }, 1500); }
+  else { h.style.display = 'block'; h.className = ''; h.textContent = 'Apunta a: ' + zs.map(z => z.name).join(' o '); }
 }
 async function startBlast() {
   if (busy) return; busy = true; setMain(null); hideTip();
   const c = $('count'); c.style.display = 'flex';
   for (const n of ['3','2','1']) { c.textContent = n; beep(440, .15, .2, 'square'); await sleep(900); }
-  c.style.display = 'none'; explode(); busy = false; phase = 'vent'; await sleep(1400); refreshUI();
+  c.style.display = 'none'; explode(); busy = false; phase = 'vent'; await sleep(2200); refreshUI();
 }
-function startCart() {
-  busy = true; cart.visible = true; cart.userData.load.visible = false;
-  const x = 0.17, y = cfg.floorY, zStart = 1.7, zStop = 0.46;
-  cart.position.set(x, y, zStart); const t0 = performance.now();
-  anim.push(t => {
-    const k = Math.min(1, (t - t0) / 3000), e = 1 - Math.pow(1 - k, 2);
-    cart.position.z = zStart + (zStop - zStart) * e;
-    if (k >= 1) { busy = false; toast('Toca el escombro para cargar el carro', true); return true; }
-  });
-}
-function loadCart() {
-  if (busy) return; busy = true;
-  const t0 = performance.now(), from = debris.map(d => d.m.position.clone());
-  const tgt = new THREE.Vector3(cart.position.x, cart.position.y + 0.25, cart.position.z);
-  anim.push(t => {
-    const k = Math.min(1, (t - t0) / 1500);
-    debris.forEach((d, i) => d.m.position.lerpVectors(from[i], tgt, k));
-    if (k >= 1) {
-      debris.forEach(d => d.m.visible = false); cart.userData.load.visible = true; sOk();
-      const z0 = cart.position.z, t1 = performance.now();
-      anim.push(t2 => { const kk = Math.min(1, (t2 - t1) / 3000); cart.position.z = z0 + (1.8 - z0) * kk * kk;
-        if (kk >= 1) { cart.visible = false; busy = false; nextPhase('fort'); return true; } });
-      return true;
-    }
-  });
+async function cargarVagon() {
+  if (busy || vagonCargado) return; busy = true; const id = runId; sClang();
+  piles.forEach(p => { p.g.visible = true; });
+  const ok = await tw(1700, k => {
+    piles.forEach(p => p.rocks.forEach((r, i) => { const d = Math.max(0, Math.min(1, k * 1.5 - i * 0.03)); const e = d < 1 ? ease(d) : 1; const b = d >= 1 ? 0 : Math.sin(d * Math.PI) * 0.02;
+      r.position.set(r.userData.rest.x, r.userData.rest.y + 0.6 * (1 - e) + b, r.userData.rest.z); }));
+  }, id);
+  if (!ok) return;
+  sOk(); busy = false; vagonCargado = true; refreshUI();
 }
 
 /* ============ TOQUES ============ */
@@ -587,13 +645,11 @@ function onTap(ev) {
   const r = $('ar').getBoundingClientRect();
   vec.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(vec, camera);
-  const lib = mode === 'libre';
-  const tg = [];
+  const lib = mode === 'libre', tg = [];
   if (Z0.tracked && (lib || holesVisible)) holes.forEach(h => tg.push(h.hit));
-  if (Z0.tracked) plates.forEach(p => { if (p.g.visible) tg.push(p.g.children[2]); });
+  plates.forEach(p => { if (p.z && p.z.tracked && p.g.visible) tg.push(p.g.children[2]); });
   if (ZD.tracked) diacl.forEach(d => { if (d.g.visible) tg.push(d.g.children[2]); });
-  if (lib) hot.forEach(o => { if (o.Z.tracked) tg.push(o.m); });
-  if (Z0.tracked) debris.forEach(d => { if (d.m.visible) tg.push(d.m); });
+  hot.forEach(o => { if (o.Z.tracked && o.m.visible) tg.push(o.m); });
   const hits = ray.intersectObjects(tg, false);
   let hit = hits[0];
   const hh = hits.filter(x => x.object.userData && x.object.userData.kind === 'hole');
@@ -605,7 +661,6 @@ function onTap(ev) {
     else if (u.kind === 'plate') showTip('Placa de perno de fortificación', 'La placa presiona la malla contra el techo y las paredes para sostener la roca suelta.');
     else if (u.kind === 'diacl') showTip('Diaclasa', 'Fractura natural de la roca, sin desplazamiento. Se registra su posición y orientación en el levantamiento topográfico.');
     else if (u.kind === 'hot') showTip(u.name, u.info);
-    else if (u.kind === 'debris') showTip('Escombro', 'Roca fragmentada por la tronadura, lista para ser cargada y transportada.');
     return;
   }
   if (busy) return;
@@ -613,22 +668,30 @@ function onTap(ev) {
     if (!u.d.done) { u.d.done = true; u.d.disc.material.color.set(0x37b24d); sPlace(); refreshUI(); if (diacl.every(d => d.done)) { toast('Diaclasas registradas', true); sOk(); nextPhase('perf'); } }
   } else if (phase === 'perf' && perfMontada && u.kind === 'hole') {
     const g = u.h.g; if (groupHoles(g).every(h => h.perf)) return;
-    perforarGrupo(g); toast('Perforaste el grupo ' + NOMBRE[g], true); setTimeout(refreshUI, 900);
+    toast('Perforando el grupo ' + NOMBRE[g], true); perforarGrupo(g);
   } else if (phase === 'carga' && u.kind === 'hole') {
     const h = u.h; if (h.loaded) return;
     if (h.g === 'alivio') { err('El tiro de alivio no se carga: queda vacío'); return; }
     if (h.g !== CARGA_ORDEN[cargaIdx]) { err('Orden incorrecto: se carga del centro hacia afuera, ahora ' + NOMBRE[CARGA_ORDEN[cargaIdx]]); return; }
-    loadHole(h);
-    if (groupHoles(h.g).every(x => x.loaded)) { cargaIdx++; }
-    setTimeout(refreshUI, 700);
-  } else if (phase === 'transp' && u.kind === 'debris' && cart.visible) { loadCart();
-  } else if (phase === 'fort' && u.kind === 'plate') { if (!u.pl.done) { insertBolt(u.pl); setTimeout(refreshUI, 850); }
-  }
+    loadHole(h); if (groupHoles(h.g).every(x => x.loaded)) cargaIdx++; setTimeout(refreshUI, 700);
+  } else if (phase === 'transp' && u.kind === 'hot' && u.zid === 'tolva') { cargarVagon();
+  } else if (phase === 'fort' && u.kind === 'plate') { if (!u.pl.done) { insertBolt(u.pl); setTimeout(refreshUI, 850); } }
+}
+function makeCartridge() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.08, 14), std(0xe8590c, { roughness:.7 })); body.rotation.x = Math.PI/2; g.add(body);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.0115, 0.0115, 0.012, 14), std(0x1971c2)); cap.rotation.x = Math.PI/2; cap.position.z = 0.046; g.add(cap); return g;
+}
+function loadHole(h) {
+  h.loaded = true; sPlace();
+  const c = makeCartridge(); c.position.set(h.x, h.y, 0.17); Z0.root.add(c); h.cart = c;
+  const t0 = performance.now();
+  anim.push(t => { const k = Math.min(1, (t - t0) / 600), e = ease(k); c.position.z = 0.17 * (1 - e); if (k >= 1) { h.dot.visible = true; return true; } });
 }
 
 /* ============ AJUSTE ============ */
-const SL = ['holeR','floorY'];
-function syncAdj() { SL.forEach(k => { $(k).value = cfg[k]; $('v_' + k).textContent = (+cfg[k]).toFixed(3); }); }
+const SL = ['holeR','floorY','topoZ'];
+function syncAdj() { SL.forEach(k => { $(k).value = cfg[k]; $('v_' + k).textContent = (+cfg[k]).toFixed(2); }); }
 function initAdj() {
   SL.forEach(k => $(k).addEventListener('input', () => { cfg[k] = parseFloat($(k).value); saveCfg(); sizeHoles(); syncAdj(); }));
   $('adjReset').onclick = () => { cfg = Object.assign({}, DEF); saveCfg(); sizeHoles(); syncAdj(); };
@@ -641,78 +704,73 @@ async function start() {
   try {
     audio(); dbg('1 inicio');
     const withTimeout = (p, ms, name) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('tardó demasiado: ' + name + ' (revisa tu internet)')), ms))]);
-    const tick = setInterval(() => dbg('… descargando librerías'), 8000);
     $('msg').textContent = 'Descargando librerías de realidad aumentada…';
-    try {
-      THREE = await withTimeout(import('three'), 60000, 'three');
-      dbg('1b three listo');
-    } catch (e1) { dbg('three principal falló, probando alterno'); THREE = await withTimeout(import('https://unpkg.com/three@0.160.0/build/three.module.js'), 60000, 'three (alterno)'); }
-    try {
-      MindARThree = (await withTimeout(import('mindar-image-three'), 90000, 'mind-ar')).MindARThree;
-    } catch (e2) { dbg('mind-ar principal falló, probando alterno'); MindARThree = (await withTimeout(import('https://unpkg.com/mind-ar@1.2.5/dist/mindar-image-three.prod.js'), 90000, 'mind-ar (alterno)')).MindARThree; }
-    clearInterval(tick); dbg('1c librerías listas'); ray = new THREE.Raycaster(); vec = new THREE.Vector2();
+    try { THREE = await withTimeout(import('three'), 60000, 'three'); }
+    catch (e1) { dbg('three principal falló, probando alterno'); THREE = await withTimeout(import('https://unpkg.com/three@0.160.0/build/three.module.js'), 60000, 'three (alterno)'); }
+    try { MindARThree = (await withTimeout(import('mindar-image-three'), 90000, 'mind-ar')).MindARThree; }
+    catch (e2) { dbg('mind-ar principal falló, probando alterno'); MindARThree = (await withTimeout(import('https://unpkg.com/mind-ar@1.2.5/dist/mindar-image-three.prod.js'), 90000, 'mind-ar (alterno)')).MindARThree; }
+    dbg('2 librerías listas'); ray = new THREE.Raycaster(); vec = new THREE.Vector2();
     $('msg').textContent = 'Cargando el reconocimiento de la maqueta…';
     const r = await fetch('target.mind', { cache:'no-cache' });
     if (!r.ok) throw new Error('falta el archivo target.mind en la carpeta');
-    const buf = await r.arrayBuffer(); dbg('2 target.mind leído: ' + Math.round(buf.byteLength/1024) + ' KB');
+    const buf = await r.arrayBuffer(); dbg('3 target.mind: ' + Math.round(buf.byteLength / 1024) + ' KB');
     const url = URL.createObjectURL(new Blob([buf]));
-    // cámara en alta definición (evita la imagen borrosa)
-    try {
+    try { // cámara en alta definición
       const md = navigator.mediaDevices, orig = md.getUserMedia.bind(md);
-      md.getUserMedia = c => { if (c && c.video && typeof c.video === 'object') { c = Object.assign({}, c, { video: Object.assign({}, c.video, { facingMode:{ ideal:'environment' }, width:{ ideal:1280 }, height:{ ideal:720 } }) }); } return orig(c); };
+      md.getUserMedia = c => { if (c && c.video && typeof c.video === 'object') { c = Object.assign({}, c, { video: Object.assign({}, c.video, { facingMode:{ ideal:'environment' }, width:{ ideal:1920 }, height:{ ideal:1080 } }) }); } return orig(c); };
     } catch(e) {}
     $('msg').textContent = 'Preparando el reconocimiento… puede tardar unos segundos. No cierres la página.';
-    mindar = new MindARThree({ container: $('ar'), imageTargetSrc: url, uiLoading:'no', uiScanning:'no', uiError:'no', maxTrack:2, filterMinCF:0.0005, filterBeta:0.05, warmupTolerance:3, missTolerance:15 });
-    ({ renderer, scene, camera } = mindar); dbg('3 motor creado');
-    const ZN = { frente:'Frente de perforación', techo:'Techo con pernos', manga:'Manga', vent:'Ventilador', diacl:'Pared con diaclasas', tolva:'Vagón' };
+    mindar = new MindARThree({ container: $('ar'), imageTargetSrc: url, uiLoading:'no', uiScanning:'no', uiError:'no', maxTrack:3, filterMinCF:0.0005, filterBeta:0.05, warmupTolerance:2, missTolerance:30 });
+    ({ renderer, scene, camera } = mindar); dbg('4 motor creado');
     ['frente','techo','manga','vent','diacl','tolva'].forEach(id => {
       const t0 = TARGETS.find(t => t.z === id);
-      zones.push({ id, name:ZN[id], tracked:false, cnt:0, root:new THREE.Group(), w:t0.w, h:t0.h, activeIdx:-1,
-        P:(x, y) => new THREE.Vector3((x - t0.w/2) / t0.w, -(y - t0.h/2) / t0.w, 0) });
+      zones.push({ id, name:ZN[id], tracked:false, cnt:0, root:new THREE.Group(), w:t0.w, h:t0.h, activeIdx:-1, P:(x, y) => new THREE.Vector3((x - t0.w/2) / t0.w, -(y - t0.h/2) / t0.w, 0) });
     });
     const zid = id => zones.find(z => z.id === id);
+    const GRACE = 2500;
+    const applySim = (Z, q) => { if (q) { Z.root.scale.setScalar(q.s); Z.root.rotation.set(0, 0, q.rot); Z.root.position.set(q.tx, q.ty, 0); } else { Z.root.scale.setScalar(1); Z.root.rotation.set(0, 0, 0); Z.root.position.set(0, 0, 0); } };
+    const placeOn = (Z, i) => { if (Z.root.parent) Z.root.parent.remove(Z.root); anchs[i].group.add(Z.root); Z.activeIdx = i; applySim(Z, TARGETS[i].sim); };
+    const finalizeLost = i => {
+      const Z = zid(TARGETS[i].z), tz = tzs[i];
+      tz.tracked = false; Z.cnt = Math.max(0, Z.cnt - 1); Z.tracked = Z.cnt > 0;
+      if ((Z.id === 'frente') && Z.activeIdx === i) { const o = TARGETS.findIndex((x, j) => x.z === 'frente' && tzs[j].tracked); if (o >= 0) placeOn(Z, o); }
+      refreshHint();
+    };
     TARGETS.forEach((t, i) => {
       const anchor = mindar.addAnchor(i), Z = zid(t.z); anchs[i] = anchor;
-      const tz = { tracked:false, root:new THREE.Group() };
-      const place = () => { // el contenido de la zona se cuelga de la foto que esté viendo la cámara
-        if (Z.root.parent) Z.root.parent.remove(Z.root);
-        anchor.group.add(Z.root); Z.activeIdx = i;
-        if (t.sim) { Z.root.scale.setScalar(t.sim.s); Z.root.rotation.set(0, 0, t.sim.rot); Z.root.position.set(t.sim.tx, t.sim.ty, 0); }
-        else { Z.root.scale.setScalar(1); Z.root.rotation.set(0, 0, 0); Z.root.position.set(0, 0, 0); }
-      };
-      if (t.z === 'frente' || t.z === 'diacl') { if (i === TARGETS.findIndex(x => x.z === t.z)) place(); }
-      else { anchor.group.add(tz.root); buildInfo(t, tz); }
+      const tz = { tracked:false, root:new THREE.Group(), P:null }; tzs[i] = tz;
+      if (t.z === 'frente' || t.z === 'diacl') { if (i === TARGETS.findIndex(x => x.z === t.z)) placeOn(Z, i); }
+      else { anchor.group.add(tz.root); }
+      if (t.z !== 'frente' && t.z !== 'diacl') tz.deferBuild = true;
       anchor.onTargetFound = () => {
-        tz.tracked = true; Z.cnt++; Z.tracked = true;
-        if (t.z === 'frente' && (Z.activeIdx < 0 || i < Z.activeIdx || !tr[Z.activeIdx])) place();
-        tr[i] = true; refreshHint();
-      };
-      anchor.onTargetLost = () => {
-        tz.tracked = false; Z.cnt = Math.max(0, Z.cnt - 1); Z.tracked = Z.cnt > 0; tr[i] = false;
-        if (t.z === 'frente' && Z.activeIdx === i) { const o = TARGETS.findIndex((x, j) => x.z === 'frente' && tr[j]); if (o >= 0) { const a2 = anchs[o]; Z.root.parent.remove(Z.root); a2.group.add(Z.root); Z.activeIdx = o; const q = TARGETS[o].sim; if (q) { Z.root.scale.setScalar(q.s); Z.root.rotation.set(0,0,q.rot); Z.root.position.set(q.tx,q.ty,0); } else { Z.root.scale.setScalar(1); Z.root.rotation.set(0,0,0); Z.root.position.set(0,0,0); } } }
+        lostAt[i] = 0; tr[i] = true; anchor.group.visible = true;
+        if (!tz.tracked) { tz.tracked = true; Z.cnt++; Z.tracked = true; }
+        if (t.z === 'frente' && (Z.activeIdx < 0 || i < Z.activeIdx || !tr[Z.activeIdx])) placeOn(Z, i);
         refreshHint();
       };
+      anchor.onTargetLost = () => { tr[i] = false; lostAt[i] = performance.now(); };   // se mantiene unos segundos para no parpadear
     });
     Z0 = zones[0]; ZD = zones[4];
     buildScene(); initAdj();
-    // leyenda de colores
+    TARGETS.forEach((t, i) => { if (tzs[i].deferBuild) buildInfo(t, tzs[i]); });
     $('legend').innerHTML = GRUPOS.map(g => `<span><i style="background:#${COL[g].toString(16).padStart(6,'0')}"></i>${NOMBRE[g]}</span>`).join('');
-    dbg('4 abriendo cámara y preparando objetivos…');
-    const tmo = setTimeout(() => dbg('… sigue en el paso 4 (cámara/objetivos)'), 15000);
-    await mindar.start(); clearTimeout(tmo); dbg('5 listo');
+    dbg('5 abriendo cámara…');
+    const tmo = setTimeout(() => dbg('… sigue preparando (puede tardar)'), 15000);
+    await mindar.start(); clearTimeout(tmo); dbg('6 listo');
     $('splash').style.display = 'none'; $('top').style.display = ''; $('bottom').style.display = 'flex';
     refreshUI();
     const W = () => window.innerWidth, H = () => window.innerHeight, tmp = new THREE.Vector3();
     let last = performance.now();
     renderer.setAnimationLoop(() => {
       const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
+      for (let i = TARGETS.length - 1; i >= 0; i--) { if (!tr[i] && lostAt[i]) { if (now - lostAt[i] > GRACE) { lostAt[i] = 0; finalizeLost(i); } else anchs[i].group.visible = true; } }
       for (let i = anim.length - 1; i >= 0; i--) if (anim[i](now)) anim.splice(i, 1);
       stepPhysics(dt);
       if (fanOn) fanSpins.forEach(sp => sp.rotation.z += dt * 14);
-      // parpadeo del grupo que se debe cargar
       if (mode === 'mision' && phase === 'carga') { const g = CARGA_ORDEN[cargaIdx]; const s = 1 + 0.3 * Math.sin(now / 160); holes.forEach(h => h.grp.scale.setScalar(h.g === g && !h.loaded ? s : 1)); }
       else holes.forEach(h => h.grp.scale.setScalar(1));
       if (mode === 'mision' && phase === 'fort') plates.forEach(p => p.g.scale.setScalar(p.done ? 1 : 1 + 0.12 * Math.sin(now / 200)));
+      if (mode === 'mision' && phase === 'transp' && !vagonCargado) hot.forEach(o => { if (o.zid === 'tolva') o.m.material.opacity = 0.2 + 0.18 * (1 + Math.sin(now / 250)); });
       renderer.render(scene, camera);
       const lib = mode === 'libre';
       labels.forEach(l => {
@@ -727,16 +785,15 @@ async function start() {
     $('bReset').onclick = () => resetAll();
     $('bSkip').onclick = () => {
       const o = ['topo','diacl','perf','carga','tronar','vent','transp','fort','fin']; const i = o.indexOf(phase);
-      if (phase === 'topo') { holesVisible = true; buildEstacion(); }
+      if (phase === 'topo') { if (!topo.est) { topo.est = true; buildEstacion(); } if (!topo.niv) { topo.niv = true; buildNivel(); } holesVisible = true; }
       if (phase === 'tronar') { startBlast(); return; }
-      if (phase === 'vent') { setFan(true); }
-      if (phase === 'carga') { perfMontada = true; }
-      if (phase === 'perf') { perfMontada = true; }
+      if (phase === 'vent') setFan(true);
+      if (phase === 'transp') { if (!vagonCargado) { vagonCargado = true; piles.forEach(p => { p.g.visible = true; p.rocks.forEach(r => r.position.copy(r.userData.rest)); }); } }
+      if (phase === 'perf') perfMontada = true;
       if (i >= 0 && i < o.length - 1) nextPhase(o[i + 1]);
     };
   } catch (e) {
-    console.error(e);
-    $('bStart').disabled = false;
+    console.error(e); $('bStart').disabled = false;
     $('msg').textContent = 'No se pudo iniciar: ' + (e && e.message ? e.message : e) + '. Revisa el permiso de la cámara y la conexión.';
   }
 }
