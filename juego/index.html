@@ -93,6 +93,30 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
+
+		<script>
+/* MINESIM: registro de dedos (multitoque). Lee la lista REAL de dedos en cada evento,
+   asi un dedo que se levanta o se cancela desaparece al instante y nada queda "pegado". */
+(function () {
+	window.__tjok = true;
+	window.__tj = "[]";
+	function sync(e) {
+		var w = window.innerWidth || 1, h = window.innerHeight || 1;
+		var t = e.touches || [], l = [];
+		for (var i = 0; i < t.length; i++) {
+			l.push([t[i].identifier, Math.round(t[i].clientX / w * 10000) / 10000, Math.round(t[i].clientY / h * 10000) / 10000]);
+		}
+		window.__tj = JSON.stringify(l);
+	}
+	function soltar() { window.__tj = "[]"; }
+	var op = { capture: true, passive: true };
+	["touchstart", "touchmove", "touchend", "touchcancel"].forEach(function (n) { window.addEventListener(n, sync, op); });
+	window.addEventListener("blur", soltar);
+	window.addEventListener("pagehide", soltar);
+	document.addEventListener("visibilitychange", function () { if (document.hidden) soltar(); });
+	window.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+})();
+		</script>
 	</head>
 	<body>
 		<canvas id="canvas">
